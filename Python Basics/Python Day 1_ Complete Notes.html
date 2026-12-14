@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 1: Complete Notes</title>
+<meta name="claude:search" content="Study notes page for day 1 of learning Python for data science. Covers variables, data types, input and output, operators, if/else, loops, with definitions, layman explanations, tables, diagrams, practice exercises with hidden answers, a quiz and a checklist. Resembles a bootcamp cheat sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--ink:#17221c;--mute:#5a6a60;--line:#d5ddd5;--acc:#1f7a4d;--accbg:#e2f1e8;--code:#0f1a14;--codeink:#d9f2e2;--warn:#fff3d6;--warnink:#6b4a00;--def:#e8eefb;--defink:#1d3a78}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#17201a;--ink:#e6efe8;--mute:#9bb0a2;--line:#2b3a30;--acc:#5fd08f;--accbg:#183425;--code:#09100c;--codeink:#cdeedb;--warn:#3a2f0e;--warnink:#f3d48a;--def:#1a2744;--defink:#b9cdf5}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;font-family:system-ui,sans-serif}
+nav a{white-space:nowrap;font-size:13px;color:var(--ink);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:2rem;line-height:1.15;margin:.6em 0 .2em}
+h2{font-size:1.45rem;margin:1.8em 0 .5em;padding-top:.4em;border-top:2px solid var(--acc)}
+h3{font-size:1.1rem;margin:1.3em 0 .3em;color:var(--acc);font-family:system-ui,sans-serif}
+p{margin:.5em 0}
+.lead{color:var(--mute)}
+.box{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.97rem}
+.def{background:var(--def);color:var(--defink)}
+.lay{background:var(--accbg)}
+.warn{background:var(--warn);color:var(--warnink)}
+.box b:first-child{font-family:system-ui,sans-serif}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem;font-family:system-ui,sans-serif}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details pre{margin:8px 0 2px}
+.q{font-family:system-ui,sans-serif}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer}
+.opt.ok{background:var(--accbg);border-color:var(--acc)}
+.opt.no{background:var(--warn);border-color:#c9972b}
+.exp{display:none;font-size:.9rem;color:var(--mute);font-family:system-ui,sans-serif}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-family:system-ui,sans-serif;font-size:.97rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+</style>
+</head>
+<body>
+<nav><a href="#a">Setup</a><a href="#b">Variables</a><a href="#c">Types</a><a href="#d">I/O</a><a href="#e">Operators</a><a href="#f">if/else</a><a href="#g">Loops</a><a href="#h">Mistakes</a><a href="#i">Exercises</a><a href="#j">Quiz</a><a href="#k">Checklist</a></nav>
+<main>
+<h1>Python, Day 1: The Foundations</h1>
+<p class="lead">Target: 4 to 5 hours. Every topic has a formal definition, a plain-English version, an example, and practice. Type every example yourself. Never copy-paste.</p>
+<div class="box lay"><b>Plan for the day.</b> 45 min setup and print, 45 min variables and types, 30 min input and operators, 60 min if/else, 60 min loops, 60 min exercises and quiz.</div>
+
+<h2 id="a">1. Setup, print() and comments</h2>
+<div class="box def"><b>Official: </b>Python is a high-level, interpreted, general-purpose programming language. An interpreter reads and executes your code line by line, top to bottom.</div>
+<div class="box lay"><b>Layman: </b>Python is a very patient assistant that reads English-like instructions in order and does exactly what you wrote, nothing more.</div>
+<p><b>Setup (pick one):</b> Google Colab (no install, just a browser), or install Python from python.org plus VS Code. Colab is fastest today.</p>
+<pre><code>print("Hello, world!")      # shows text on screen
+print(2 + 3)                # shows 5
+print("Age:", 25)           # commas add a space
+# This line is a comment. Python ignores it.</code></pre>
+<div class="box warn"><b>Rules: </b>Python is case-sensitive (<code>Print</code> is not <code>print</code>). Indentation (4 spaces) is part of the syntax. Text goes in quotes.</div>
+
+<h2 id="b">2. Variables</h2>
+<div class="box def"><b>Official: </b>A variable is a named reference to an object stored in memory. The assignment operator <code>=</code> binds a name to a value.</div>
+<div class="box lay"><b>Layman: </b>A variable is a labelled box. You put something in, stick a name on it, and later ask for it by name. You can swap the contents anytime.</div>
+<svg viewBox="0 0 420 90" role="img" aria-label="Variable as a labelled box"><rect class="sh" x="20" y="25" width="110" height="45" rx="6"/><text x="48" y="53">age</text><path class="ln" d="M130 48h70"/><path class="ln" d="M192 42l8 6-8 6"/><rect class="sh" x="205" y="25" width="90" height="45" rx="6"/><text x="238" y="53">25</text><text x="20" y="18">name (label)</text><text x="205" y="18">value (object)</text></svg>
+<pre><code>age = 25
+name = "Asha"
+age = 26            # reassign: box now holds 26
+a, b = 1, 2         # two at once
+x = y = 0           # same value to both
+print(type(age))    # &lt;class 'int'&gt;</code></pre>
+<h3>Naming rules</h3>
+<div class="tw"><table><tr><th>Rule</th><th>Good</th><th>Bad</th></tr>
+<tr><td>Letters, digits, underscore only</td><td><code>total_price</code></td><td><code>total-price</code>, <code>my var</code></td></tr>
+<tr><td>Cannot start with a digit</td><td><code>item1</code></td><td><code>1item</code></td></tr>
+<tr><td>Not a keyword</td><td><code>class_name</code></td><td><code>class</code>, <code>for</code>, <code>if</code></td></tr>
+<tr><td>Case-sensitive</td><td><code>Age</code> and <code>age</code> differ</td><td></td></tr>
+<tr><td>Style: snake_case, meaningful</td><td><code>student_count</code></td><td><code>x1</code>, <code>sc</code></td></tr></table></div>
+
+<h2 id="c">3. Data types</h2>
+<div class="box def"><b>Official: </b>A data type defines the kind of value an object holds and which operations are valid on it.</div>
+<div class="box lay"><b>Layman: </b>Types are kinds of stuff. You can add numbers, but "adding" two names means gluing them. Python needs to know which kind each thing is.</div>
+<div class="tw"><table><tr><th>Type</th><th>Meaning</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>int</code></td><td>Whole number</td><td><code>42</code>, <code>-7</code></td><td>No size limit</td></tr>
+<tr><td><code>float</code></td><td>Decimal number</td><td><code>3.14</code></td><td><code>0.1+0.2</code> gives <code>0.30000000000000004</code></td></tr>
+<tr><td><code>str</code></td><td>Text</td><td><code>"hi"</code>, <code>'hi'</code></td><td>Immutable (cannot edit in place)</td></tr>
+<tr><td><code>bool</code></td><td>True or False</td><td><code>True</code></td><td>Capital T and F. True is 1, False is 0</td></tr>
+<tr><td><code>NoneType</code></td><td>"Nothing"</td><td><code>None</code></td><td>Placeholder for no value</td></tr></table></div>
+<h3>Strings: the must-know bits</h3>
+<pre><code>s = "Data Science"
+len(s)            # 12
+s[0]              # 'D'   (index starts at 0)
+s[-1]             # 'e'   (last character)
+s[0:4]            # 'Data' (slice: start included, end excluded)
+s.upper()         # 'DATA SCIENCE'
+s.lower()         # 'data science'
+s.replace("Data", "Big")   # 'Big Science'
+s.split(" ")      # ['Data', 'Science']
+"  hi  ".strip()  # 'hi'
+"a" + "b"         # 'ab'   concatenation
+"ab" * 3          # 'ababab'</code></pre>
+<svg viewBox="0 0 440 80" role="img" aria-label="String indexing"><g class="sh"><rect x="20" y="25" width="38" height="32"/><rect x="58" y="25" width="38" height="32"/><rect x="96" y="25" width="38" height="32"/><rect x="134" y="25" width="38" height="32"/><rect x="172" y="25" width="38" height="32"/></g><text x="34" y="46">P</text><text x="72" y="46">y</text><text x="110" y="46">t</text><text x="148" y="46">h</text><text x="186" y="46">o</text><text x="30" y="20">0</text><text x="68" y="20">1</text><text x="106" y="20">2</text><text x="144" y="20">3</text><text x="182" y="20">4</text><text x="28" y="74">-5</text><text x="66" y="74">-4</text><text x="104" y="74">-3</text><text x="142" y="74">-2</text><text x="180" y="74">-1</text><text x="230" y="40">top: forward index, bottom: backward index</text></svg>
+<h3>Type conversion (casting)</h3>
+<pre><code>int("42")      # 42
+float("3.5")   # 3.5
+str(100)       # '100'
+bool(0)        # False   (0, "", None are falsy; everything else truthy)
+int(3.9)       # 3  (cuts the decimal, does not round)
+int("abc")     # ValueError</code></pre>
+
+<h2 id="d">4. Input and output</h2>
+<div class="box def"><b>Official: </b><code>input()</code> reads a line from standard input and returns it as a string. <code>print()</code> writes objects to standard output.</div>
+<div class="box lay"><b>Layman: </b><code>input</code> asks the user a question and waits. Whatever they type comes back as text, even if it looks like a number.</div>
+<pre><code>name = input("Your name: ")
+age = int(input("Your age: "))     # convert text to number
+print(f"Hi {name}, next year you'll be {age + 1}.")   # f-string
+print("a", "b", sep="-")           # a-b
+print("loading", end="...")        # no newline</code></pre>
+<div class="box warn"><b>Classic bug: </b><code>input("5") + input("3")</code> gives <code>"53"</code>, not 8. Wrap with <code>int()</code> or <code>float()</code>.</div>
+
+<h2 id="e">5. Operators</h2>
+<div class="box def"><b>Official: </b>Operators are symbols that perform operations on operands.</div>
+<div class="tw"><table><tr><th>Group</th><th>Operators</th><th>Example</th><th>Result</th></tr>
+<tr><td>Arithmetic</td><td><code>+ - * /</code></td><td><code>7 / 2</code></td><td>3.5 (always float)</td></tr>
+<tr><td></td><td><code>//</code> floor division</td><td><code>7 // 2</code></td><td>3</td></tr>
+<tr><td></td><td><code>%</code> modulus (remainder)</td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td></td><td><code>**</code> power</td><td><code>2 ** 5</code></td><td>32</td></tr>
+<tr><td>Comparison</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>5 == 5.0</code></td><td>True</td></tr>
+<tr><td>Logical</td><td><code>and or not</code></td><td><code>(3&gt;1) and (2&gt;5)</code></td><td>False</td></tr>
+<tr><td>Assignment</td><td><code>= += -= *= /=</code></td><td><code>x += 2</code></td><td>x = x + 2</td></tr>
+<tr><td>Membership</td><td><code>in, not in</code></td><td><code>"a" in "cat"</code></td><td>True</td></tr></table></div>
+<p><b>Precedence (high to low):</b> <code>**</code>, then <code>* / // %</code>, then <code>+ -</code>, then comparisons, then <code>not</code>, <code>and</code>, <code>or</code>. Use brackets when unsure.</p>
+<p><b>Even/odd trick:</b> <code>n % 2 == 0</code> means even. <code>=</code> assigns, <code>==</code> compares.</p>
+
+<h2 id="f">6. Conditionals: if / elif / else</h2>
+<div class="box def"><b>Official: </b>A conditional statement executes a block of code only if its condition evaluates to True.</div>
+<div class="box lay"><b>Layman: </b>It is a fork in the road. Python checks conditions top to bottom and takes the first path that is true.</div>
+<svg viewBox="0 0 400 200" role="img" aria-label="If else flowchart"><rect class="sh" x="150" y="8" width="100" height="30" rx="14"/><text x="178" y="28">Start</text><path class="ln" d="M200 38v22"/><path class="sh" d="M200 60l70 32-70 32-70-32z"/><text x="168" y="96">marks &gt;= 40?</text><path class="ln" d="M270 92h50v30"/><path class="ln" d="M130 92H80v30"/><text x="290" y="84">True</text><text x="95" y="84">False</text><rect class="sh" x="30" y="122" width="100" height="32" rx="6"/><text x="58" y="143">"Fail"</text><rect class="sh" x="270" y="122" width="100" height="32" rx="6"/><text x="298" y="143">"Pass"</text><path class="ln" d="M80 154v22h120M320 154v22H200"/><text x="178" y="194">Continue</text></svg>
+<pre><code>marks = 72
+if marks &gt;= 90:
+    grade = "A"
+elif marks &gt;= 60:
+    grade = "B"
+elif marks &gt;= 40:
+    grade = "C"
+else:
+    grade = "Fail"
+print(grade)               # B
+
+# one-line version (ternary)
+status = "Pass" if marks &gt;= 40 else "Fail"</code></pre>
+<div class="box warn"><b>Watch: </b>The colon <code>:</code> and the 4-space indent are mandatory. Only the first true branch runs, so order matters. Nested ifs work but get messy, so prefer <code>and</code>/<code>or</code>.</div>
+
+<h2 id="g">7. Loops</h2>
+<div class="box def"><b>Official: </b>A loop repeatedly executes a block of code. <code>for</code> iterates over a sequence. <code>while</code> repeats as long as a condition is True.</div>
+<div class="box lay"><b>Layman: </b><code>for</code> is "do this for each item in the list". <code>while</code> is "keep doing this until the rule stops being true".</div>
+<pre><code>for i in range(5):          # 0,1,2,3,4
+    print(i)
+
+range(2, 8)     # 2..7
+range(0, 10, 3) # 0,3,6,9   (start, stop-excluded, step)
+
+for ch in "cat":            # loop over a string
+    print(ch)
+
+n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1                   # without this: infinite loop!
+print("Liftoff")</code></pre>
+<svg viewBox="0 0 400 170" role="img" aria-label="While loop flowchart"><rect class="sh" x="20" y="60" width="90" height="32" rx="6"/><text x="38" y="81">Start</text><path class="ln" d="M110 76h40"/><path class="sh" d="M200 40l50 36-50 36-50-36z"/><text x="174" y="80">n &gt; 0?</text><path class="ln" d="M250 76h40"/><text x="256" y="68">True</text><rect class="sh" x="290" y="60" width="100" height="32" rx="6"/><text x="302" y="81">run body</text><path class="ln" d="M340 92v40H200v-20"/><path class="ln" d="M200 112v0"/><text x="165" y="30">False: exit loop</text></svg>
+<h3>break, continue, nested loops</h3>
+<pre><code>for i in range(1, 10):
+    if i == 5: break         # stop the loop entirely
+    if i % 2 == 0: continue  # skip to next iteration
+    print(i)                 # 1 3
+
+for r in range(1, 4):        # nested: pattern
+    print("*" * r)
+# *
+# **
+# ***</code></pre>
+<div class="tw"><table><tr><th>Use</th><th>When</th></tr><tr><td><code>for</code></td><td>You know the items or the count</td></tr><tr><td><code>while</code></td><td>You loop until something happens (e.g. valid input)</td></tr></table></div>
+
+<h2 id="h">8. Common mistakes</h2>
+<div class="tw"><table><tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>SyntaxError</td><td>Missing colon or bracket</td><td>Read the line the error points to</td></tr>
+<tr><td>IndentationError</td><td>Inconsistent spaces</td><td>Use 4 spaces everywhere</td></tr>
+<tr><td>NameError</td><td>Used a variable before defining it, or typo</td><td>Check spelling and order</td></tr>
+<tr><td>TypeError</td><td><code>"5" + 3</code></td><td>Convert types</td></tr>
+<tr><td>ValueError</td><td><code>int("abc")</code></td><td>Validate input</td></tr>
+<tr><td>Infinite loop</td><td>Condition never becomes False</td><td>Update the variable; Ctrl+C stops it</td></tr>
+<tr><td>Off-by-one</td><td><code>range(5)</code> ends at 4</td><td>Remember stop is excluded</td></tr></table></div>
+<p><b>Habit:</b> read the last line of an error first. It tells you the type and the line number.</p>
+
+<h2 id="i">9. Exercises (tap to reveal answers)</h2>
+<p class="lead">Rule: try each for 10 minutes before opening the answer.</p>
+<details><summary>1. Swap two variables a=5, b=9 without a third variable</summary><pre><code>a, b = b, a</code></pre></details>
+<details><summary>2. Ask the user for two numbers and print sum, difference, product, division</summary><pre><code>x = float(input("x: ")); y = float(input("y: "))
+print(x+y, x-y, x*y, x/y)</code></pre></details>
+<details><summary>3. Convert Celsius to Fahrenheit (F = C*9/5 + 32)</summary><pre><code>c = float(input("C: "))
+print(c*9/5 + 32)</code></pre></details>
+<details><summary>4. Even or odd</summary><pre><code>n = int(input())
+print("even" if n % 2 == 0 else "odd")</code></pre></details>
+<details><summary>5. Largest of three numbers (no max())</summary><pre><code>a, b, c = 4, 9, 2
+if a &gt;= b and a &gt;= c: print(a)
+elif b &gt;= c: print(b)
+else: print(c)</code></pre></details>
+<details><summary>6. Leap year (divisible by 4, not by 100, unless by 400)</summary><pre><code>y = int(input())
+if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
+    print("leap")
+else:
+    print("not leap")</code></pre></details>
+<details><summary>7. Sum of 1 to 100</summary><pre><code>total = 0
+for i in range(1, 101):
+    total += i
+print(total)   # 5050</code></pre></details>
+<details><summary>8. Multiplication table of a number</summary><pre><code>n = int(input())
+for i in range(1, 11):
+    print(f"{n} x {i} = {n*i}")</code></pre></details>
+<details><summary>9. FizzBuzz 1 to 30</summary><pre><code>for i in range(1, 31):
+    if i % 15 == 0: print("FizzBuzz")
+    elif i % 3 == 0: print("Fizz")
+    elif i % 5 == 0: print("Buzz")
+    else: print(i)</code></pre></details>
+<details><summary>10. Prime check</summary><pre><code>n = int(input())
+is_prime = n &gt; 1
+for i in range(2, int(n**0.5) + 1):
+    if n % i == 0:
+        is_prime = False
+        break
+print(is_prime)</code></pre></details>
+<details><summary>11. Reverse a number (1234 to 4321) and check palindrome</summary><pre><code>n = int(input()); rev = 0; t = n
+while t &gt; 0:
+    rev = rev*10 + t % 10
+    t //= 10
+print(rev, n == rev)</code></pre></details>
+<details><summary>12. Sum of digits</summary><pre><code>n = 4821; s = 0
+while n &gt; 0:
+    s += n % 10
+    n //= 10
+print(s)   # 15</code></pre></details>
+<details><summary>13. Count vowels in a string</summary><pre><code>text = input().lower(); count = 0
+for ch in text:
+    if ch in "aeiou": count += 1
+print(count)</code></pre></details>
+<details><summary>14. Pyramid pattern of height 4</summary><pre><code>for i in range(1, 5):
+    print(" "*(4-i) + "*"*(2*i-1))</code></pre></details>
+<details><summary>15. Guessing game: loop until the user guesses 7</summary><pre><code>while True:
+    g = int(input("Guess: "))
+    if g == 7:
+        print("Correct!"); break
+    print("Higher" if g &lt; 7 else "Lower")</code></pre></details>
+<details><summary>16. Factorial of n</summary><pre><code>n = 5; f = 1
+for i in range(2, n+1):
+    f *= i
+print(f)   # 120</code></pre></details>
+<p><b>Stretch (do 3 more on HackerRank):</b> Python If-Else, Loops, Arithmetic Operators.</p>
+
+<h2 id="j">10. Quiz</h2>
+<p class="lead">Tap an answer. Score updates at the bottom.</p>
+<div id="quiz"></div>
+<p class="q"><b id="score">Score: 0 / 8</b></p>
+
+<h2 id="k">11. End-of-day checklist</h2>
+<div class="bar"><i id="pb"></i></div>
+<p id="pt" class="q" style="margin:0 0 6px">0% complete</p>
+<label class="ck"><input type="checkbox"> Can write and run print(), comments and variables</label>
+<label class="ck"><input type="checkbox"> Know int, float, str, bool, None and how to convert them</label>
+<label class="ck"><input type="checkbox"> Can use input() and f-strings</label>
+<label class="ck"><input type="checkbox"> Know / vs // vs % and == vs =</label>
+<label class="ck"><input type="checkbox"> Can write if/elif/else without looking</label>
+<label class="ck"><input type="checkbox"> Can write for, while, range, break, continue</label>
+<label class="ck"><input type="checkbox"> Solved at least 12 of the 16 exercises</label>
+<label class="ck"><input type="checkbox"> Scored 7/8 or more on the quiz</label>
+<div class="box lay"><b>Before bed (10 min): </b>close this page and write from memory: the 5 data types, the 3 loop keywords, and one if/elif/else example. Tomorrow starts with lists, dictionaries, strings and functions.</div>
+</main>
+<script>
+var Q=[["What does 17 // 5 return?",["3.4","3","2","4"],1,"Floor division drops the decimal: 3."],
+["What is type(3.0)?",["int","float","str","decimal"],1,"A decimal point makes it a float."],
+["What does input() always return?",["int","float","str","bool"],2,"Always text. Convert with int() or float()."],
+["Which is a valid variable name?",["2nd_place","my-score","total_score","class"],2,"No leading digit, no hyphens, no keywords."],
+["What does range(2, 6) produce?",["2,3,4,5,6","2,3,4,5","3,4,5,6","2,6"],1,"The stop value is excluded."],
+["What is 7 % 3?",["2","1","0","2.33"],1,"Remainder of 7 divided by 3 is 1."],
+["What does s[-1] give for s = \"Python\"?",["P","n","o","Error"],1,"Index -1 is the last character."],
+["What prints? x=5; if x>3: print(\"A\")\nelif x>1: print(\"B\")",["A","B","A and B","Nothing"],0,"Only the first true branch runs."]];
+var sc=0,done=0,box=document.getElementById("quiz");
+Q.forEach(function(q,i){var d=document.createElement("div");d.style.margin="16px 0";
+d.innerHTML="<p class='q'><b>"+(i+1)+". "+q[0].replace(/</g,"&lt;")+"</b></p>";
+var ex=document.createElement("p");ex.className="exp";ex.textContent=q[3];var ans=false;
+q[1].forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=function(){if(ans)return;ans=true;done++;
+if(j===q[2]){b.className="opt ok";sc++}else{b.className="opt no";d.querySelectorAll(".opt")[q[2]].className="opt ok"}
+ex.style.display="block";document.getElementById("score").textContent="Score: "+sc+" / "+Q.length+(done===Q.length?" (done)":"")};
+d.appendChild(b)});d.appendChild(ex);box.appendChild(d)});
+var cks=document.querySelectorAll("label.ck input");
+cks.forEach(function(c){c.onchange=function(){var n=0;cks.forEach(function(x){if(x.checked)n++});
+var p=Math.round(n/cks.length*100);document.getElementById("pb").style.width=p+"%";
+document.getElementById("pt").textContent=p+"% complete"}});
+</script>
+</body>
+</html>
