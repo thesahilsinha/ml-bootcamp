@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 4 Lesson: Classes and Objects, plus an Expense Tracker</title>
+<meta name="claude:search" content="Step-by-step beginner-friendly Python lesson for day 4 on object-oriented programming: classes, objects, __init__, self, methods, __str__, class versus instance attributes and basic inheritance, ending with an expense tracker mini project that saves to a file. Each step shows code, exact output and a plain explanation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--ink:#1c2420;--mute:#59675f;--line:#d9ded8;--acc:#1f7a4d;--accbg:#e4f2ea;--code:#101a14;--codeink:#d9f2e2;--out:#1b2b22;--outink:#9fe3b8;--tip:#fff3d6;--tipink:#6b4a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#17201a;--ink:#e6efe8;--mute:#9bb0a2;--line:#2b3a30;--acc:#5fd08f;--accbg:#183425;--code:#09100c;--codeink:#cdeedb;--out:#12241a;--outink:#8ee0ac;--tip:#3a2f0e;--tipink:#f3d48a}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:20px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.8em 0 .2em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.6em 0}
+.lead{color:var(--mute)}
+.pic{background:var(--accbg);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--tip);color:var(--tipink);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px 8px 0 0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+pre.o{background:var(--out);color:var(--outink);border-radius:0 0 8px 8px;margin:0 0 12px;border-top:1px dashed #3d5a4a}
+pre.solo{border-radius:8px;margin-bottom:12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+ol.how{font-size:.96rem;margin:4px 0 12px;padding-left:22px}
+ol.how li{margin:2px 0}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details p,details pre{font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Day 4: Classes and objects</h1>
+<p class="lead">Until now you kept data in variables, lists and dictionaries, and wrote functions separately. Today you learn to bundle data and the functions that work on it into one unit. This is called object-oriented programming (OOP). It is the structure behind almost every library you will use, including Pandas and scikit-learn. Type every green box and compare with the dark-green output.</p>
+
+<h2>1. Why bother?</h2>
+<p>Suppose you track students with dictionaries and loose functions:</p>
+<pre><code>s1 = {"name": "Asha", "marks": [80, 90]}
+def average(student):
+    return sum(student["marks"]) / len(student["marks"])
+print(average(s1))</code></pre>
+<pre class="o"><code>85.0</code></pre>
+<p>It works, but nothing ties <code>average</code> to students. With 20 such functions and 5 kinds of data, it becomes a mess. A <b>class</b> keeps the data and its functions together.</p>
+
+<h2>2. Class and object</h2>
+<div class="pic"><b>The idea:</b> a <b>class</b> is a blueprint, like the design of a phone. An <b>object</b> is one actual phone built from it. One blueprint, many phones, each with its own colour and storage.</div>
+<svg viewBox="0 0 420 120" role="img" aria-label="Class and objects"><rect class="sh" x="20" y="35" width="120" height="50" rx="6"/><text x="46" y="57">class Student</text><text x="40" y="74">(the blueprint)</text><path class="ln" d="M140 60h40M180 30h30M180 60h30M180 90h30M180 30v60"/><rect class="sh" x="210" y="14" width="190" height="26" rx="4"/><text x="222" y="32">Asha, marks [80, 90]</text><rect class="sh" x="210" y="47" width="190" height="26" rx="4"/><text x="222" y="65">Ravi, marks [92]</text><rect class="sh" x="210" y="80" width="190" height="26" rx="4"/><text x="222" y="98">Meena, marks [70, 75]</text></svg>
+<h3>Step 1: the smallest possible class</h3>
+<pre><code>class Student:
+    pass
+
+a = Student()
+b = Student()
+print(type(a))
+print(a is b)</code></pre>
+<pre class="o"><code>&lt;class '__main__.Student'&gt;
+False</code></pre>
+<ol class="how"><li><code>class Student:</code> defines the blueprint. Class names use CapitalLetters by convention.</li><li><code>Student()</code> builds an object from it. We built two, <code>a</code> and <code>b</code>.</li><li>They are separate objects, so <code>a is b</code> is False.</li></ol>
+
+<h2>3. __init__ and self</h2>
+<p>An empty student is useless. We want each student to start with a name and marks. The special method <code>__init__</code> runs automatically every time you build an object.</p>
+<pre><code>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+a = Student("Asha", [80, 90])
+b = Student("Ravi", [92])
+print(a.name, a.marks)
+print(b.name, b.marks)</code></pre>
+<pre class="o"><code>Asha [80, 90]
+Ravi [92]</code></pre>
+<ol class="how"><li><code>Student("Asha", [80, 90])</code> builds a new empty object and then calls <code>__init__</code> on it, passing your two values.</li><li><b><code>self</code> means "this particular object".</b> Python passes it automatically, which is why you write 3 parameters in the definition but give only 2 values when calling.</li><li><code>self.name = name</code> stores the value inside this object, as an <b>attribute</b>.</li><li>Read attributes with a dot: <code>a.name</code>.</li></ol>
+<div class="tip"><b>Mental shortcut:</b> <code>self.name</code> is "my name". Every object has its own <code>self</code>, so Asha&rsquo;s <code>self.name</code> and Ravi&rsquo;s <code>self.name</code> never collide.</div>
+
+<h2>4. Methods</h2>
+<p>A <b>method</b> is a function that lives inside a class. It always takes <code>self</code> first, so it can reach the object&rsquo;s own data.</p>
+<pre><code>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def average(self):
+        return sum(self.marks) / len(self.marks)
+
+    def add_mark(self, m):
+        self.marks.append(m)
+
+a = Student("Asha", [80, 90])
+print(a.average())
+a.add_mark(100)
+print(a.marks)
+print(a.average())</code></pre>
+<pre class="o"><code>85.0
+[80, 90, 100]
+90.0</code></pre>
+<ol class="how"><li><code>a.average()</code> looks like it takes no input, but Python quietly passes <code>a</code> as <code>self</code>.</li><li>Inside the method, <code>self.marks</code> is Asha&rsquo;s list.</li><li><code>add_mark</code> changes the object&rsquo;s own data. The change stays, so the next <code>average()</code> call sees it.</li></ol>
+
+<h2>5. Making objects printable: __str__</h2>
+<pre><code>print(a)</code></pre>
+<pre class="o"><code>&lt;__main__.Student object at 0x7f3a2c1d5e10&gt;</code></pre>
+<p>Ugly. Python does not know how you want a student displayed. Teach it with <code>__str__</code>.</p>
+<pre><code>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+    def average(self):
+        return sum(self.marks) / len(self.marks)
+    def __str__(self):
+        return f"{self.name} (avg {self.average():.1f})"
+
+print(Student("Asha", [80, 90]))</code></pre>
+<pre class="o"><code>Asha (avg 85.0)</code></pre>
+<p>Methods with double underscores on both sides are called <b>dunder</b> (double-underscore) methods. Python calls them for you in special situations: <code>__init__</code> when creating, <code>__str__</code> when printing, <code>__len__</code> when you call <code>len()</code>.</p>
+
+<h2>6. Class attributes versus instance attributes</h2>
+<pre><code>class Student:
+    school = "Greenfield"         # shared by all students
+    def __init__(self, name):
+        self.name = name          # separate for each
+
+a = Student("Asha")
+b = Student("Ravi")
+print(a.school, b.school)
+Student.school = "Hillcrest"
+print(a.school, b.school)</code></pre>
+<pre class="o"><code>Greenfield Greenfield
+Hillcrest Hillcrest</code></pre>
+<p>Variables written directly inside the class are shared by every object. Variables set with <code>self.</code> inside methods belong to one object. Change the shared one once and everyone sees it.</p>
+
+<h2>7. Inheritance: reusing a class</h2>
+<div class="pic"><b>The idea:</b> a <b>child</b> class gets everything from a <b>parent</b> class, then adds or changes what it needs. A graduate student is a student with a few extras.</div>
+<pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+    def intro(self):
+        return f"I am {self.name}"
+
+class GradStudent(Student):
+    def __init__(self, name, thesis):
+        super().__init__(name)      # let the parent do its part
+        self.thesis = thesis
+    def intro(self):                # override
+        return super().intro() + f", researching {self.thesis}"
+
+g = GradStudent("Meena", "NLP")
+print(g.intro())
+print(isinstance(g, Student))</code></pre>
+<pre class="o"><code>I am Meena, researching NLP
+True</code></pre>
+<ol class="how"><li><code>class GradStudent(Student)</code> means "GradStudent inherits from Student".</li><li><code>super()</code> means "the parent class". We call the parent&rsquo;s <code>__init__</code> so <code>name</code> still gets set.</li><li>Defining <code>intro</code> again in the child <b>overrides</b> the parent version. Inside it we reuse the parent&rsquo;s text and add to it.</li><li><code>isinstance</code> confirms a GradStudent counts as a Student too.</li></ol>
+
+<h2>8. Mini project: Expense tracker</h2>
+<p>This uses everything from Days 1 to 4: classes, dictionaries, loops, files and error handling.</p>
+<pre><code>import csv
+
+class Expense:
+    def __init__(self, title, amount, category):
+        self.title = title
+        self.amount = amount
+        self.category = category
+    def __str__(self):
+        return f"{self.title}: {self.amount} ({self.category})"
+
+class Tracker:
+    def __init__(self):
+        self.items = []
+
+    def add(self, title, amount, category):
+        if amount &lt;= 0:
+            raise ValueError("amount must be positive")
+        self.items.append(Expense(title, amount, category))
+
+    def total(self):
+        return sum(e.amount for e in self.items)
+
+    def by_category(self):
+        out = {}
+        for e in self.items:
+            out[e.category] = out.get(e.category, 0) + e.amount
+        return out
+
+    def save(self, path):
+        with open(path, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["title", "amount", "category"])
+            for e in self.items:
+                w.writerow([e.title, e.amount, e.category])
+
+    def load(self, path):
+        try:
+            with open(path) as f:
+                for row in csv.DictReader(f):
+                    self.add(row["title"], float(row["amount"]), row["category"])
+        except FileNotFoundError:
+            print("No saved file yet")
+
+t = Tracker()
+t.add("Lunch", 250, "food")
+t.add("Metro", 60, "travel")
+t.add("Dinner", 400, "food")
+print(t.total())
+print(t.by_category())
+t.save("expenses.csv")
+
+t2 = Tracker()
+t2.load("expenses.csv")
+print(len(t2.items), t2.total())
+try:
+    t2.add("Bad", -5, "x")
+except ValueError as e:
+    print("Error:", e)</code></pre>
+<pre class="o"><code>710
+{'food': 650, 'travel': 60}
+3 710.0
+Error: amount must be positive</code></pre>
+<ol class="how"><li>Two classes: <code>Expense</code> holds one record, <code>Tracker</code> holds the list and the actions. One class, one job.</li><li><code>add</code> validates and raises an error for bad data. Bad input is rejected at the door.</li><li><code>by_category</code> is the counting pattern from Day 2, adding amounts instead of 1.</li><li><code>save</code> and <code>load</code> use Day 3 file and CSV skills. <code>load</code> catches a missing file gracefully.</li><li>Extend it yourself: add a <code>delete</code> method, a <code>biggest</code> method, a menu using <code>input()</code> in a while loop.</li></ol>
+
+<h2>Practice ladder</h2>
+<p class="lead">Ten minutes each before opening the answer.</p>
+<details><summary>1. Make a class Rectangle with width and height, and methods area() and perimeter().</summary><pre class="solo"><code>class Rectangle:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+    def area(self):
+        return self.w * self.h
+    def perimeter(self):
+        return 2 * (self.w + self.h)
+print(Rectangle(3, 4).area())   # 12</code></pre></details>
+<details><summary>2. Make a BankAccount with deposit and withdraw. Withdraw must raise an error if the balance is too low.</summary><pre class="solo"><code>class BankAccount:
+    def __init__(self, balance=0):
+        self.balance = balance
+    def deposit(self, x):
+        self.balance += x
+    def withdraw(self, x):
+        if x &gt; self.balance:
+            raise ValueError("insufficient funds")
+        self.balance -= x</code></pre></details>
+<details><summary>3. Add a __str__ to BankAccount so print shows "Balance: 500".</summary><pre class="solo"><code>    def __str__(self):
+        return f"Balance: {self.balance}"</code></pre></details>
+<details><summary>4. Make a Counter class with an increment() method, and show that two counters stay independent.</summary><pre class="solo"><code>class Counter:
+    def __init__(self):
+        self.n = 0
+    def increment(self):
+        self.n += 1
+a, b = Counter(), Counter()
+a.increment(); a.increment(); b.increment()
+print(a.n, b.n)   # 2 1</code></pre></details>
+<details><summary>5. Make Animal with speak() returning "...", then Dog and Cat that override it.</summary><pre class="solo"><code>class Animal:
+    def speak(self): return "..."
+class Dog(Animal):
+    def speak(self): return "Woof"
+class Cat(Animal):
+    def speak(self): return "Meow"
+for x in [Dog(), Cat(), Animal()]:
+    print(x.speak())</code></pre></details>
+<details><summary>6. Extend the Tracker with a biggest() method returning the largest Expense.</summary><pre class="solo"><code>    def biggest(self):
+        return max(self.items, key=lambda e: e.amount)</code></pre></details>
+<p class="lead">Done? Open the blue Day 4 page for strict notes, challenges and revision.</p>
+</main>
+</body>
+</html>

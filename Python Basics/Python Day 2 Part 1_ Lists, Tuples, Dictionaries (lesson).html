@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 2 Part 1: Lists, Tuples and Dictionaries (a step-by-step lesson)</title>
+<meta name="claude:search" content="Beginner-friendly step-by-step Python lesson on lists, tuples and dictionaries. Each idea starts with a real-life picture, then a tiny example, then a plain explanation of what happens. Includes a practice ladder with hints and answers. Resembles a patient tutorial.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--ink:#1c2420;--mute:#59675f;--line:#d9ded8;--acc:#1f7a4d;--accbg:#e4f2ea;--code:#101a14;--codeink:#d9f2e2;--out:#1b2b22;--outink:#9fe3b8;--tip:#fff3d6;--tipink:#6b4a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#17201a;--ink:#e6efe8;--mute:#9bb0a2;--line:#2b3a30;--acc:#5fd08f;--accbg:#183425;--code:#09100c;--codeink:#cdeedb;--out:#12241a;--outink:#8ee0ac;--tip:#3a2f0e;--tipink:#f3d48a}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:20px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.8em 0 .2em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.6em 0}
+.lead{color:var(--mute)}
+.pic{background:var(--accbg);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--tip);color:var(--tipink);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px 8px 0 0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+pre.o{background:var(--out);color:var(--outink);border-radius:0 0 8px 8px;margin:0 0 12px;border-top:1px dashed #3d5a4a}
+pre.solo{border-radius:8px;margin-bottom:12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+ol.how{font-size:.96rem;margin:4px 0 12px;padding-left:22px}
+ol.how li{margin:2px 0}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details p,details pre{font-size:.95rem}
+.chk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:14px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Day 2, Part 1: Holding many values together</h1>
+<p class="lead">Read this slowly with Python open next to you (Google Colab is fine). Type every green box yourself and check that your output matches the dark-green output box under it. Do not rush. One idea at a time.</p>
+
+<h2>Why do we need this?</h2>
+<p>On Day 1 a variable held one thing: <code>mark = 80</code>. Now imagine a class of 5 students. Would you really write this?</p>
+<pre class="solo"><code>mark1 = 80
+mark2 = 92
+mark3 = 70
+mark4 = 65
+mark5 = 88</code></pre>
+<p>It works, but what about 5000 students? You need a way to keep many values under one name. Python gives you four ways. Today you learn the three most important: <b>lists</b>, <b>tuples</b> and <b>dictionaries</b>.</p>
+
+<h2>1. Lists</h2>
+<div class="pic"><b>Picture it:</b> a row of numbered lockers. One name for the whole row (<code>marks</code>), and each locker has a number starting from 0, not 1. You can put things in, take things out, and open any locker by its number.</div>
+
+<h3>Step 1: make a list</h3>
+<pre><code>marks = [80, 92, 70, 65, 88]
+print(marks)</code></pre>
+<pre class="o"><code>[80, 92, 70, 65, 88]</code></pre>
+<ol class="how"><li>Square brackets <code>[ ]</code> tell Python "this is a list".</li><li>Items are separated by commas.</li><li>The whole list is now stored under the single name <code>marks</code>.</li></ol>
+
+<h3>Step 2: open one locker (indexing)</h3>
+<svg viewBox="0 0 400 70" role="img" aria-label="List positions"><g class="sh"><rect x="20" y="28" width="70" height="30"/><rect x="90" y="28" width="70" height="30"/><rect x="160" y="28" width="70" height="30"/><rect x="230" y="28" width="70" height="30"/><rect x="300" y="28" width="70" height="30"/></g><text x="47" y="48">80</text><text x="117" y="48">92</text><text x="187" y="48">70</text><text x="257" y="48">65</text><text x="327" y="48">88</text><text x="50" y="20">0</text><text x="120" y="20">1</text><text x="190" y="20">2</text><text x="260" y="20">3</text><text x="330" y="20">4</text></svg>
+<pre><code>print(marks[0])
+print(marks[2])
+print(marks[-1])</code></pre>
+<pre class="o"><code>80
+70
+88</code></pre>
+<ol class="how"><li><code>marks[0]</code> means "the item at locker 0". That is the first item.</li><li><code>marks[2]</code> is the third item, because counting starts at 0.</li><li>A negative number counts from the end. <code>-1</code> is the last item, <code>-2</code> the one before it.</li></ol>
+<div class="tip"><b>Most common beginner mistake:</b> a list of 5 items has positions 0 to 4. Asking for <code>marks[5]</code> gives an <code>IndexError</code>. That is not you being bad at Python. Everyone hits this.</div>
+
+<h3>Step 3: change an item</h3>
+<pre><code>marks[3] = 75
+print(marks)</code></pre>
+<pre class="o"><code>[80, 92, 70, 75, 88]</code></pre>
+<p>You put a new value in locker 3. Lists can be changed after creation. The technical word for that is <b>mutable</b>.</p>
+
+<h3>Step 4: add and remove items</h3>
+<pre><code>marks.append(95)     # add to the end
+print(marks)
+marks.remove(70)     # remove the value 70
+print(marks)
+last = marks.pop()   # take out the last item
+print(last)
+print(marks)</code></pre>
+<pre class="o"><code>[80, 92, 70, 75, 88, 95]
+[80, 92, 75, 88, 95]
+95
+[80, 92, 75, 88]</code></pre>
+<ol class="how"><li><code>append(95)</code> sticks 95 on the end.</li><li><code>remove(70)</code> finds the first 70 and deletes it. The lockers after it shift left.</li><li><code>pop()</code> removes the last item <i>and hands it back to you</i>, so we saved it in <code>last</code>.</li></ol>
+
+<h3>Step 5: size, total, biggest</h3>
+<pre><code>print(len(marks))
+print(sum(marks))
+print(max(marks), min(marks))
+print(sum(marks) / len(marks))</code></pre>
+<pre class="o"><code>4
+335
+92 75
+83.75</code></pre>
+<p><code>len</code> counts items. <code>sum</code> adds them. The last line is the average. You just did your first bit of data analysis.</p>
+
+<h3>Step 6: visit every item (loop)</h3>
+<pre><code>for m in marks:
+    print("Mark:", m)</code></pre>
+<pre class="o"><code>Mark: 80
+Mark: 92
+Mark: 75
+Mark: 88</code></pre>
+<p>Read it as English: "for each <code>m</code> in <code>marks</code>, print it". Python takes the first item, puts it into <code>m</code>, runs the indented lines, then takes the next item, until the list ends.</p>
+
+<h3>Step 7: take a piece (slicing)</h3>
+<pre><code>print(marks[1:3])
+print(marks[:2])
+print(marks[2:])</code></pre>
+<pre class="o"><code>[92, 75]
+[80, 92]
+[75, 88]</code></pre>
+<p><code>[1:3]</code> means "start at position 1, stop <b>before</b> position 3". The stop number is never included. A missing start means "from the beginning". A missing stop means "to the end".</p>
+
+<div class="chk"><p><b>Check yourself (no peeking at the output):</b></p>
+<p>Given <code>a = [10, 20, 30, 40, 50]</code>, what are <code>a[1]</code>, <code>a[-2]</code> and <code>a[1:4]</code>?</p>
+<details><summary>Show answer</summary><p><code>20</code>, <code>40</code>, and <code>[20, 30, 40]</code>. If you got slicing wrong, re-read Step 7: the stop position is excluded.</p></details></div>
+
+<h2>2. Tuples</h2>
+<div class="pic"><b>Picture it:</b> a list that has been laminated. You can read it but you cannot edit it. Good for things that should never change, like a latitude and longitude.</div>
+<pre><code>point = (3, 4)
+print(point[0])
+x, y = point
+print(x, y)
+point[0] = 9</code></pre>
+<pre class="o"><code>3
+3 4
+TypeError: 'tuple' object does not support item assignment</code></pre>
+<ol class="how"><li>Round brackets <code>( )</code> make a tuple.</li><li>Reading with an index works exactly like a list.</li><li><code>x, y = point</code> is called <b>unpacking</b>. It splits the tuple into two variables.</li><li>The last line fails on purpose. That error is the whole point of a tuple: it is protected.</li></ol>
+<p>If you remember one thing: <b>list = square brackets, changeable. Tuple = round brackets, locked.</b></p>
+
+<h2>3. Dictionaries</h2>
+<div class="pic"><b>Picture it:</b> the contacts app on your phone. You do not scroll to "contact number 47". You search by <b>name</b> and get the details. A dictionary stores pairs: a <b>key</b> (the name you search by) and a <b>value</b> (what you get back).</div>
+<svg viewBox="0 0 400 110" role="img" aria-label="Dictionary pairs"><g class="sh"><rect x="30" y="12" width="90" height="26"/><rect x="30" y="42" width="90" height="26"/><rect x="30" y="72" width="90" height="26"/><rect x="230" y="12" width="120" height="26"/><rect x="230" y="42" width="120" height="26"/><rect x="230" y="72" width="120" height="26"/></g><text x="50" y="30">"name"</text><text x="52" y="60">"age"</text><text x="46" y="90">"city"</text><text x="262" y="30">"Asha"</text><text x="280" y="60">25</text><text x="262" y="90">"Pune"</text><path class="ln" d="M120 25h110M120 55h110M120 85h110"/><text x="40" y="8">keys</text><text x="260" y="8">values</text></svg>
+
+<h3>Step 1: make one and look things up</h3>
+<pre><code>person = {"name": "Asha", "age": 25, "city": "Pune"}
+print(person["name"])
+print(person["age"] + 1)</code></pre>
+<pre class="o"><code>Asha
+26</code></pre>
+<ol class="how"><li>Curly brackets <code>{ }</code>, and each item is <code>key: value</code>.</li><li><code>person["name"]</code> means "give me the value stored under the key name".</li><li>The value can be used like any normal value, so <code>25 + 1</code> gives 26.</li></ol>
+
+<h3>Step 2: add, change, delete</h3>
+<pre><code>person["job"] = "Analyst"   # new key: added
+person["age"] = 26           # existing key: updated
+del person["city"]           # removed
+print(person)</code></pre>
+<pre class="o"><code>{'name': 'Asha', 'age': 26, 'job': 'Analyst'}</code></pre>
+<p>One rule covers both adding and changing: if the key exists it is updated, and if not it is created.</p>
+
+<h3>Step 3: asking safely</h3>
+<pre><code>print(person.get("city"))
+print(person.get("city", "unknown"))
+print(person["city"])</code></pre>
+<pre class="o"><code>None
+unknown
+KeyError: 'city'</code></pre>
+<p>Using <code>[ ]</code> on a missing key crashes with a <code>KeyError</code>. Using <code>.get()</code> does not crash. It returns <code>None</code>, or a default you choose. Use <code>.get()</code> when you are not sure the key exists.</p>
+
+<h3>Step 4: loop through a dictionary</h3>
+<pre><code>for key, value in person.items():
+    print(key, "->", value)</code></pre>
+<pre class="o"><code>name -> Asha
+age -> 26
+job -> Analyst</code></pre>
+<p><code>.items()</code> hands you each pair, and <code>for key, value</code> unpacks it, the same trick you saw with the tuple.</p>
+
+<h3>Step 5: the counting pattern (you will use this forever)</h3>
+<p>Goal: count how many times each letter appears in <code>"banana"</code>.</p>
+<pre><code>counts = {}
+for letter in "banana":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)</code></pre>
+<pre class="o"><code>{'b': 1, 'a': 3, 'n': 2}</code></pre>
+<ol class="how"><li>Start with an empty dictionary.</li><li>For letter <code>b</code>: <code>counts.get("b", 0)</code> finds nothing, so it gives 0. Then 0 + 1 = 1, and we store <code>b: 1</code>.</li><li>For the first <code>a</code>: also 0 + 1 = 1. For the next <code>a</code>, <code>get</code> finds 1, so we store 2. Then 3.</li><li>Every repeat bumps the count. That is the whole trick.</li></ol>
+
+<h3>Step 6: a list of dictionaries (this is what a data table looks like)</h3>
+<pre><code>students = [
+    {"name": "Asha", "marks": 80},
+    {"name": "Ravi", "marks": 92},
+    {"name": "Meena", "marks": 70},
+]
+for s in students:
+    print(s["name"], s["marks"])
+total = sum(s["marks"] for s in students)
+print(total / len(students))</code></pre>
+<pre class="o"><code>Asha 80
+Ravi 92
+Meena 70
+80.0</code></pre>
+<p>Each dictionary is one row, and the list is the whole table. When you reach Pandas, a DataFrame is essentially this, only faster and prettier. If you understand this block, you are on track.</p>
+
+<h2>Quick comparison</h2>
+<p><b>List</b> <code>[ ]</code>: ordered, changeable, find by position. <b>Tuple</b> <code>( )</code>: ordered, locked, find by position. <b>Dictionary</b> <code>{k: v}</code>: find by key, changeable.</p>
+<p>Ask yourself: do I find things by <i>position</i> or by <i>name</i>? Position means list. Name means dictionary.</p>
+
+<h2>Practice ladder (easy to harder)</h2>
+<p class="lead">Spend 10 minutes on each before opening the hint, and open the answer only as the last step.</p>
+<details><summary>1. Make a list of your 5 favourite foods. Print the first and last.</summary><p>Hint: positions 0 and -1.</p><pre class="solo"><code>foods = ["pizza", "dosa", "biryani", "pasta", "idli"]
+print(foods[0], foods[-1])</code></pre></details>
+<details><summary>2. Given [4, 8, 15, 16, 23, 42], print the sum, the average and the biggest.</summary><p>Hint: sum, len, max.</p><pre class="solo"><code>a = [4, 8, 15, 16, 23, 42]
+print(sum(a), sum(a)/len(a), max(a))</code></pre></details>
+<details><summary>3. Loop through [1, 2, 3, 4, 5, 6] and print only the even numbers.</summary><p>Hint: Day 1, <code>% 2 == 0</code> inside an if inside a for.</p><pre class="solo"><code>for n in [1,2,3,4,5,6]:
+    if n % 2 == 0:
+        print(n)</code></pre></details>
+<details><summary>4. Make a dictionary for yourself with name, age, city. Print each pair as "key: value".</summary><p>Hint: <code>.items()</code> loop.</p><pre class="solo"><code>me = {"name": "Sam", "age": 22, "city": "Pune"}
+for k, v in me.items():
+    print(k + ": " + str(v))</code></pre></details>
+<details><summary>5. Count how many times each word appears in "to be or not to be".</summary><p>Hint: <code>.split()</code> turns the sentence into a list of words, then use the counting pattern.</p><pre class="solo"><code>counts = {}
+for w in "to be or not to be".split():
+    counts[w] = counts.get(w, 0) + 1
+print(counts)</code></pre></details>
+<details><summary>6. Using the students list above, print the name of the student with the highest marks.</summary><p>Hint: keep a variable <code>best</code>, and update it whenever you meet a higher mark.</p><pre class="solo"><code>best = students[0]
+for s in students:
+    if s["marks"] > best["marks"]:
+        best = s
+print(best["name"])</code></pre></details>
+
+<h2>What comes next</h2>
+<p>Part 2 (when you are comfortable with this page) covers <b>sets</b> and <b>functions</b>, the other half of Day 2. Do not move on until you can write the counting pattern from memory. If any step above felt unclear, tell me which step number and I will explain it a different way.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix: Programming and IT Terms You Will Meet</title>
+<meta name="claude:search" content="Searchable glossary of programming, computer science and IT terms for a Python and data science beginner. Each term has an official definition and a plain-language explanation. Covers confusing words such as argument versus parameter, mutable, hashable, scope, iterator, API, library, framework and vectorization.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1a1f1c;--mute:#596259;--line:#d8dcd6;--acc:#1b5e8a;--accbg:#e6f0f7;--lay:#e4f2ea;--layink:#1f5c3c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--card:#171b1e;--ink:#e5eaec;--mute:#9aa7ad;--line:#2b3338;--acc:#6bb6e8;--accbg:#172733;--lay:#173126;--layink:#9fe3b8}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:18px 16px 70px}
+h1{font-size:1.8rem;line-height:1.2;margin:.4em 0 .2em}
+.lead{color:var(--mute)}
+#q{width:100%;padding:10px 12px;font:16px system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin:10px 0 4px}
+#cnt{font:13px system-ui,sans-serif;color:var(--mute);margin-bottom:8px}
+.az{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px;font-family:system-ui,sans-serif}
+.az a{font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+h2{font:700 1.2rem system-ui,sans-serif;color:var(--acc);margin:1.6em 0 .4em;border-bottom:2px solid var(--acc)}
+.t{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:8px 0}
+.t b{font:700 1.02rem system-ui,sans-serif}
+.t p{margin:.3em 0;font-size:.95rem}
+.o{border-left:3px solid var(--acc);padding-left:9px}
+.l{background:var(--lay);color:var(--layink);border-radius:6px;padding:5px 9px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Appendix: Terms That Throw You Off Guard</h1>
+<p class="lead">Every term has an <b>official definition</b> (blue edge) and a <b>plain-language version</b> (green box). Type in the search box to filter. Terms are in alphabetical order.</p>
+<input id="q" type="search" placeholder="Search a term or a word in a definition" aria-label="Search terms">
+<div id="cnt"></div>
+<div class="az" id="az"></div>
+<div id="list"></div>
+</main>
+<script>
+var T=[
+["Algorithm","A finite, ordered set of well-defined steps that solves a problem or performs a computation.","A recipe. Follow the steps in order and you get the result."],
+["API (Application Programming Interface)","A defined set of rules and functions through which one piece of software requests services or data from another.","A restaurant menu. You do not enter the kitchen; you order from the list and get food back."],
+["Argument","The actual value passed to a function when it is called.","The real ingredient you hand to the recipe. In `f(5)`, 5 is the argument."],
+["Array","A fixed-size, ordered collection of elements of the same type, stored contiguously in memory. Python lists are dynamic arrays; NumPy arrays are typed arrays.","A row of identical boxes in a line, each reachable by its number."],
+["Assignment","Binding a name to an object using `=`.","Sticking a label on a value so you can find it again."],
+["Attribute","A named piece of data belonging to an object, accessed with dot notation.","A property of a thing. For a student object, `name` and `marks` are attributes."],
+["Boilerplate","Repetitive code that must be written in many places with little change.","The boring paperwork you have to fill in every time."],
+["Boolean","A data type with exactly two values, True and False.","A yes or no answer."],
+["Bug","A defect in a program causing incorrect or unexpected behaviour.","A mistake in your instructions. The computer did exactly what you wrote, not what you meant."],
+["Built-in","A function or type provided by the language itself without importing, such as `len`, `print`, `sum`.","Tools that come in the box."],
+["Cache","A temporary store holding results or data so future requests are served faster.","Keeping your most-used items on the desk instead of walking to the cupboard each time."],
+["Call stack","The structure the interpreter uses to track active function calls; each call adds a frame, each return removes one.","A stack of sticky notes recording where to return to after each function finishes."],
+["Casting (type conversion)","Converting a value from one data type to another, for example `int(\"5\")`.","Changing text that looks like a number into an actual number."],
+["Class","A blueprint defining the attributes and methods that objects of that type will have.","The design of a phone. Not a phone yet, only the plan."],
+["Compiler","A program that translates source code into machine code before execution.","A translator who converts the whole book first, then hands you the translated copy."],
+["Concatenation","Joining sequences end to end, such as strings with `+`.","Gluing two pieces of text together."],
+["Constant","A value intended not to change. Python has no enforced constants; by convention names are UPPER_CASE.","A fact you agree not to touch, like `PI`."],
+["Container","An object that holds other objects, such as a list, tuple, dict or set.","A box that holds other things."],
+["Control flow","The order in which statements are executed, altered by conditions, loops and function calls.","The route your program takes, with forks and roundabouts."],
+["CSV (Comma-Separated Values)","A plain-text tabular format where each line is a row and commas separate columns.","A spreadsheet saved as simple text."],
+["Data structure","A way of organising and storing data to support efficient access and modification.","The shape of the storage: shelf, phone book, bag, stack of plates."],
+["Debugging","The process of finding and fixing defects in code.","Detective work to find why the program misbehaves."],
+["Decorator","A function that wraps another function to extend its behaviour, applied with `@name`.","Gift wrap around a function that adds something extra without opening it."],
+["Deep copy","A copy of an object and, recursively, all objects it contains.","Photocopying the whole folder including every paper inside."],
+["Dictionary","A mutable mapping of unique, hashable keys to values.","A phone book: look up a name, get the number."],
+["Docstring","A string literal placed first in a module, class or function to document it.","A short instruction label written inside the function."],
+["Dunder method","A special method whose name begins and ends with double underscores (for example `__init__`), invoked by Python in specific situations.","A hook Python calls for you, like when you print an object or add two objects."],
+["Encapsulation","Bundling data with the methods that operate on it and restricting direct access to internals.","A TV remote: you press buttons and do not touch the circuit board."],
+["Exception","An object representing an error condition that disrupts normal flow and can be caught and handled.","A fire alarm. It interrupts everything until someone handles it."],
+["Expression vs statement","An expression evaluates to a value (`2 + 3`). A statement performs an action and does not itself produce a value (`x = 5`, `if`, `for`).","An expression is a question with an answer. A statement is a command."],
+["Float","A number with a fractional part, stored in binary floating-point, with limited precision.","A decimal number that is sometimes very slightly off, like 0.1 + 0.2."],
+["Framework","A reusable structure of code that dictates the architecture of an application and calls your code at defined points.","A house frame. You build inside it, following its layout."],
+["Function","A named, reusable block of code that takes inputs, performs work and may return a value.","A recipe card with a name."],
+["Generator","An iterator created by a function using `yield` or by a generator expression, producing values lazily one at a time.","A vending machine that gives one item per request rather than dumping all stock out."],
+["Git","A distributed version-control system that records changes to files over time.","An undo history for your whole project, plus a way to collaborate."],
+["Global variable","A variable defined at module level, visible throughout the module.","A noticeboard everyone in the building can read."],
+["Hash / hashable","A hash is an integer computed from an object by a hash function. An object is hashable if its hash never changes during its life and it can be compared for equality.","A fingerprint. Only things that cannot change can have a stable fingerprint, so lists are not hashable."],
+["IDE","Integrated Development Environment: software combining editor, debugger and tools for writing code.","A workshop with all the tools in one room, such as VS Code or PyCharm."],
+["Immutable","An object whose state cannot be modified after creation (int, str, tuple).","Written in pen. To change it you must write a new one."],
+["Import","A statement that loads a module so its names can be used.","Borrowing a toolbox someone else made."],
+["Index","An integer giving the position of an element in a sequence, starting at 0 in Python.","The seat number. Counting starts from zero."],
+["Inheritance","A mechanism where a class acquires attributes and methods from another class.","A child inheriting features from a parent, then adding its own."],
+["Instance","A specific object created from a class.","One actual phone built from the design."],
+["Interpreter","A program that reads and executes source code statement by statement.","A live translator who speaks each sentence as soon as it is read."],
+["Iterable / iterator","An iterable can return an iterator, and can be looped over (list, str, dict, file). An iterator produces items one at a time and remembers its position.","An iterable is a book. An iterator is the bookmark moving through it."],
+["JSON","JavaScript Object Notation: a text format for structured data using key-value pairs and arrays.","Dictionaries and lists written as text so programs can exchange them."],
+["Keyword","A reserved word with special meaning in the language, which cannot be used as a name (`if`, `for`, `class`).","A word Python has already claimed."],
+["Kernel (notebook)","The computing engine that runs the code cells of a Jupyter notebook and holds the variables in memory.","The brain behind the notebook. Restart it and it forgets everything."],
+["Lambda","An anonymous function limited to a single expression.","A one-line throwaway function without a name."],
+["Library / package / module","A module is a single Python file. A package is a directory of modules. A library is a collection of packages offering related functionality (NumPy, Pandas).","A page, a book, and a whole shelf of related books."],
+["Literal","A value written directly in source code, such as `42`, `\"hi\"`, `[1, 2]`.","The value typed out as it is."],
+["Loop","A construct that repeats a block of code while a condition holds or for each item of an iterable.","Doing the same task again and again until done."],
+["Method","A function defined inside a class that operates on its instances.","A function that belongs to an object, like `list.append`."],
+["Mutable","An object whose contents can be changed in place (list, dict, set).","Written in pencil. You can erase and edit."],
+["Namespace","A mapping from names to objects. Each module, function and class has its own.","A separate address book for each room, so the same name can mean different people in different rooms."],
+["None","The single value of NoneType, representing the absence of a value.","An empty slot. Not zero, not blank text, just nothing."],
+["NaN","Not a Number: a special floating-point value for undefined results, used in Pandas for missing numeric data.","A placeholder meaning \"number missing or impossible\"."],
+["Object","An instance of a class: data plus the behaviour attached to it. In Python, everything is an object.","A thing, with its own details and actions."],
+["OOP","Object-oriented programming: a paradigm organising software around objects that combine state and behaviour.","Building programs from small self-contained things that know how to do their own jobs."],
+["Operator","A symbol that performs an operation on operands (`+`, `==`, `and`, `in`).","A symbol that tells Python what to do with the values."],
+["Overriding","Redefining in a subclass a method already defined in the parent class.","The child doing a task its own way instead of the parent&rsquo;s way."],
+["Parameter","The variable name listed in a function definition that receives an argument.","The empty slot on the recipe card. In `def f(x)`, x is the parameter."],
+["pip","Python&rsquo;s package installer, used to install libraries from PyPI.","The app store for Python libraries: `pip install pandas`."],
+["Polymorphism","The ability of different types to respond to the same operation or method name in their own way.","Different animals all answer `speak()`, each differently."],
+["Recursion","A function that calls itself with a smaller input until it reaches a base case.","Looking up a word in a dictionary whose definition uses another word, until you reach one you know."],
+["Reference","A name or handle that points to an object in memory without being the object itself.","A shortcut on your desktop. Two shortcuts can point to one file."],
+["Refactoring","Restructuring existing code without changing its external behaviour, to improve clarity or design.","Tidying and reorganising a room without throwing anything away."],
+["REPL","Read-Eval-Print Loop: an interactive prompt that reads input, evaluates it and prints the result.","A chat window with Python."],
+["Runtime","The period during which a program executes; also the environment supporting execution.","The time when the program is actually running."],
+["Scope","The region of code where a name is visible and valid (local, enclosing, global, built-in).","Which rooms a name can be heard in."],
+["Serialization","Converting an object into a format (such as JSON or bytes) that can be stored or transmitted, and rebuilt later.","Packing furniture flat so it can be shipped, then assembling it again."],
+["Shallow copy","A copy of the outer object only; inner objects are shared with the original.","Photocopying the folder cover but not the papers inside."],
+["Slice","A sub-sequence extracted with `seq[start:stop:step]`.","Cutting a section out of a loaf."],
+["Stack / Queue","A stack is last-in, first-out. A queue is first-in, first-out.","A stack of plates (take the top one) and a ticket line (first in line goes first)."],
+["Syntax / syntax error","Syntax is the set of rules defining valid code structure. A syntax error means the code breaks those rules and cannot run.","Grammar. A syntax error is a sentence Python cannot even parse."],
+["Time complexity (Big O)","A notation describing how the running time of an algorithm grows as the input size n grows, ignoring constants (O(1), O(n), O(n²)).","How much slower it gets when the data gets bigger."],
+["Traceback","The report printed when an exception is uncaught, listing the chain of calls that led to the error.","The error&rsquo;s trail of footprints. Read the last line first."],
+["Tuple unpacking","Assigning the elements of a sequence to separate variables in one statement.","Handing out each item from a bundle to its own label."],
+["Type hint","An optional annotation stating the expected type of a variable or return value (`def f(x: int) -> str`).","A note to readers about what goes in and out. Python does not enforce it."],
+["Variable","A name bound to an object.","A label stuck on a value."],
+["Vectorization","Applying an operation to an entire array at once, using optimised low-level code, instead of looping element by element in Python.","Painting a whole wall with a roller instead of one brush stroke per brick."],
+["Virtual environment","An isolated Python installation with its own packages for one project.","A separate toolbox per project so versions never clash."]
+];
+function esc(s){return s.replace(/&(?!amp;|lt;|gt;|rsquo;)/g,"&amp;").replace(/</g,"&lt;").replace(/`([^`]+)`/g,"<code>$1</code>")}
+var L=document.getElementById("list"),az=document.getElementById("az"),cnt=document.getElementById("cnt"),qi=document.getElementById("q");
+function draw(f){var h="",last="",n=0,letters={};
+T.forEach(function(t){var all=(t[0]+" "+t[1]+" "+t[2]).toLowerCase();if(f&&all.indexOf(f)<0)return;n++;
+var c=t[0][0].toUpperCase();if(c!==last){h+='<h2 id="L'+c+'">'+c+'</h2>';last=c;letters[c]=1}
+h+='<div class="t"><b>'+esc(t[0])+'</b><p class="o"><i>Official:</i> '+esc(t[1])+'</p><p class="l"><i>Plain:</i> '+esc(t[2])+'</p></div>'});
+L.innerHTML=h||"<p>No matching term. Try a different word.</p>";cnt.textContent=n+" of "+T.length+" terms";
+az.innerHTML=Object.keys(letters).map(function(c){return '<a href="#L'+c+'">'+c+'</a>'}).join("")}
+qi.oninput=function(){draw(qi.value.trim().toLowerCase())};draw("");
+</script>
+</body>
+</html>

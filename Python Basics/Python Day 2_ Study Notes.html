@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 2: Data Structures and Functions (Study Notes)</title>
+<meta name="claude:search" content="Detailed textbook-style Python study notes for day 2: lists, tuples, dictionaries, sets and functions. Each topic has a formal definition, how it works internally, syntax with outputs, time complexity, common pitfalls and exercises with answers. Resembles university lecture notes for a data science course.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1a1f1c;--mute:#596259;--line:#d8dcd6;--acc:#1b5e8a;--accbg:#e6f0f7;--code:#12181d;--codeink:#dbe7ef;--note:#fdf3dc;--noteink:#5e4300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--card:#171b1e;--ink:#e5eaec;--mute:#9aa7ad;--line:#2b3338;--acc:#6bb6e8;--accbg:#172733;--code:#0a0d0f;--codeink:#cfe0ea;--note:#352b10;--noteink:#f1d48f}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:18px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .2em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.6em 0 .3em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.55em 0}
+.lead{color:var(--mute)}
+.def{border-left:4px solid var(--acc);background:var(--accbg);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.note{background:var(--note);color:var(--noteink);padding:9px 14px;margin:12px 0;border-radius:6px;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem;font-family:system-ui,sans-serif}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details pre{margin:8px 0 2px}
+ul{padding-left:22px}li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Python Day 2: Data Structures and Functions</h1>
+<p class="lead">Study notes. Read each section, run every code block yourself, then attempt the exercises at the end before opening the answers. Output appears as <code># comments</code> after each line.</p>
+
+<h2>0. Core ideas you need first</h2>
+<div class="def"><b>Container (collection):</b> an object that holds references to other objects. Python&rsquo;s built-in containers are <code>list</code>, <code>tuple</code>, <code>dict</code> and <code>set</code>.</div>
+<p>Two properties decide how every container behaves:</p>
+<ul><li><b>Mutable vs immutable.</b> A mutable object can be changed in place (list, dict, set). An immutable object cannot; any &ldquo;change&rdquo; creates a new object (int, str, tuple).</li><li><b>Ordered vs unordered.</b> Ordered containers keep a position for each element (list, tuple, str; dict keeps insertion order since Python 3.7). Sets have no position.</li></ul>
+<p><b>Variables hold references, not values.</b> <code>a = [1,2]</code> creates a list object in memory and binds the name <code>a</code> to it. Section 1.6 shows why this matters.</p>
+
+<h2>1. Lists</h2>
+<div class="def"><b>Definition:</b> a list is an ordered, mutable sequence of arbitrary objects, written <code>[x, y, z]</code>. Elements may repeat and may have mixed types.</div>
+<h3>1.1 Creation</h3>
+<pre><code>a = [10, 20, 30]
+b = []                      # empty
+c = list("abc")             # ['a','b','c']  from any iterable
+d = list(range(5))          # [0,1,2,3,4]
+e = [0] * 4                 # [0,0,0,0]
+f = [1, "x", 3.5, [2, 3]]   # mixed and nested</code></pre>
+<h3>1.2 Indexing and slicing</h3>
+<p>Indexes start at 0. Negative indexes count from the end, so <code>a[-1]</code> is the last element. Valid range is <code>-len(a)</code> to <code>len(a)-1</code>; anything else raises <code>IndexError</code>.</p>
+<p>A slice <code>a[start:stop:step]</code> is <b>half-open</b>: it includes <code>start</code> and excludes <code>stop</code>. Slices never raise IndexError and always return a new list.</p>
+<pre><code>a = [10, 20, 30, 40, 50]
+a[1:4]     # [20, 30, 40]
+a[:2]      # [10, 20]
+a[2:]      # [30, 40, 50]
+a[::2]     # [10, 30, 50]
+a[::-1]    # [50, 40, 30, 20, 10]   reversed copy
+a[-3:]     # [30, 40, 50]
+a[1:3] = [0, 0, 0]   # slice assignment: [10, 0, 0, 0, 40, 50]</code></pre>
+<h3>1.3 Methods and complexity</h3>
+<p>Complexity describes how running time grows with list length n. O(1) is constant, O(n) grows with length.</p>
+<div class="tw"><table><tr><th>Operation</th><th>Effect</th><th>Returns</th><th>Time</th></tr>
+<tr><td><code>a.append(x)</code></td><td>add x at end</td><td>None</td><td>O(1)</td></tr>
+<tr><td><code>a.extend(it)</code></td><td>add all items of iterable</td><td>None</td><td>O(k)</td></tr>
+<tr><td><code>a.insert(i, x)</code></td><td>insert before index i</td><td>None</td><td>O(n)</td></tr>
+<tr><td><code>a.pop()</code> / <code>a.pop(i)</code></td><td>remove and return item</td><td>item</td><td>O(1) / O(n)</td></tr>
+<tr><td><code>a.remove(x)</code></td><td>delete first occurrence; ValueError if absent</td><td>None</td><td>O(n)</td></tr>
+<tr><td><code>del a[i]</code></td><td>delete by index</td><td>-</td><td>O(n)</td></tr>
+<tr><td><code>a.index(x)</code></td><td>position of first x; ValueError if absent</td><td>int</td><td>O(n)</td></tr>
+<tr><td><code>a.count(x)</code></td><td>number of occurrences</td><td>int</td><td>O(n)</td></tr>
+<tr><td><code>x in a</code></td><td>membership test</td><td>bool</td><td>O(n)</td></tr>
+<tr><td><code>a.sort()</code></td><td>sort in place</td><td>None</td><td>O(n log n)</td></tr>
+<tr><td><code>sorted(a)</code></td><td>new sorted list</td><td>list</td><td>O(n log n)</td></tr>
+<tr><td><code>a.reverse()</code></td><td>reverse in place</td><td>None</td><td>O(n)</td></tr>
+<tr><td><code>a.copy()</code></td><td>shallow copy</td><td>list</td><td>O(n)</td></tr>
+<tr><td><code>len, sum, min, max</code></td><td>built-ins</td><td>-</td><td>O(1) for len, else O(n)</td></tr></table></div>
+<p>Note the pattern: methods that mutate in place (<code>append</code>, <code>sort</code>, <code>reverse</code>) return <code>None</code>. Writing <code>a = a.sort()</code> therefore destroys your list.</p>
+<pre><code>a = [3, 1, 2]
+a.sort(reverse=True)               # [3, 2, 1]
+words = ["pear", "fig", "banana"]
+sorted(words, key=len)             # ['fig', 'pear', 'banana']
+sorted(words, key=lambda w: w[-1]) # sort by last letter</code></pre>
+<h3>1.4 Iteration</h3>
+<pre><code>for x in a: ...                    # values
+for i in range(len(a)): ...        # indexes (avoid if you can)
+for i, x in enumerate(a, start=1): # index and value together
+    print(i, x)
+for x, y in zip([1,2,3], "abc"):   # parallel iteration
+    print(x, y)                    # 1 a / 2 b / 3 c</code></pre>
+<h3>1.5 List comprehensions</h3>
+<div class="def"><b>Definition:</b> a concise expression that builds a new list from an iterable: <code>[expression for item in iterable if condition]</code>.</div>
+<pre><code>[x*x for x in range(5)]            # [0,1,4,9,16]
+[x for x in range(10) if x % 2 == 0]   # [0,2,4,6,8]
+["even" if x%2==0 else "odd" for x in range(3)]  # ['even','odd','even']
+[(i, j) for i in range(2) for j in range(2)]     # nested loops
+[x for row in [[1,2],[3]] for x in row]          # flatten: [1,2,3]</code></pre>
+<p>Reading order: the loop part runs first, the condition filters, the expression at the front is applied last.</p>
+<h3>1.6 References, aliasing and copying</h3>
+<p>Assignment never copies a list. It creates a second name for the same object.</p>
+<svg viewBox="0 0 420 120" role="img" aria-label="Two names one list"><rect class="sh" x="20" y="14" width="60" height="26" rx="4"/><text x="42" y="32">a</text><rect class="sh" x="20" y="74" width="60" height="26" rx="4"/><text x="42" y="92">b</text><path class="ln" d="M80 27C150 27 150 57 200 57M80 87C150 87 150 57 200 57"/><rect class="sh" x="200" y="42" width="190" height="30" rx="4"/><text x="226" y="62">list object [3, 1, 2, 9]</text></svg>
+<pre><code>a = [3, 1, 2]
+b = a                  # alias: same object
+b.append(9)
+print(a)               # [3, 1, 2, 9]   a changed too
+print(a is b)          # True
+
+c = a.copy()           # shallow copy (also a[:] or list(a))
+c.append(7)
+print(a)               # [3, 1, 2, 9]   unaffected</code></pre>
+<p><b>Shallow vs deep copy.</b> A shallow copy duplicates the outer list but shares the inner objects. With nested lists, use <code>copy.deepcopy</code>.</p>
+<pre><code>import copy
+m = [[1, 2], [3, 4]]
+s = m.copy();        s[0].append(99)   # m is now [[1,2,99],[3,4]]
+d = copy.deepcopy(m); d[0].append(5)   # m unaffected
+grid = [[0]*3 for _ in range(2)]       # correct 2x3 grid
+bad  = [[0]*3] * 2                     # WRONG: both rows are the same list</code></pre>
+<div class="note"><b>Exam-style trap:</b> modifying a list while looping over it skips elements. Loop over a copy (<code>for x in a[:]</code>) or build a new list with a comprehension.</div>
+
+<h2>2. Tuples</h2>
+<div class="def"><b>Definition:</b> a tuple is an ordered, immutable sequence, written <code>(x, y)</code>. Its length and its references cannot change after creation.</div>
+<pre><code>t = (1, 2, 3)
+one = (5,)            # the comma makes the tuple; (5) is just an int
+t[0]                  # 1
+t[0] = 9              # TypeError
+t + (4,)              # (1,2,3,4)  new tuple
+x, y, z = t           # unpacking
+first, *rest = [1, 2, 3, 4]   # first=1, rest=[2,3,4]
+a, b = b, a           # swap = pack then unpack</code></pre>
+<p><b>Caveat:</b> immutability is shallow. <code>(1, [2, 3])</code> cannot be re-pointed, but the inner list can still be mutated.</p>
+<p><b>Why use tuples:</b> (1) they signal &ldquo;this must not change&rdquo;; (2) they are hashable if all elements are, so they can be dictionary keys or set members, lists cannot; (3) functions returning several values actually return a tuple; (4) slightly less memory and faster than lists.</p>
+
+<h2>3. Dictionaries</h2>
+<div class="def"><b>Definition:</b> a dictionary (<code>dict</code>) is a mutable mapping of unique, hashable keys to values, written <code>{key: value}</code>. Lookup, insert and delete by key are O(1) on average. Insertion order is preserved (Python 3.7+).</div>
+<p><b>How it works.</b> A dict is a hash table. Python computes <code>hash(key)</code>, an integer, and uses it to jump directly to the storage slot, so lookup does not scan. This is why keys must be <b>hashable</b> (immutable): strings, numbers, tuples of hashables. Lists and dicts cannot be keys.</p>
+<h3>3.1 Creation and access</h3>
+<pre><code>p = {"name": "Asha", "age": 25}
+p2 = dict(name="Asha", age=25)
+p3 = dict([("a", 1), ("b", 2)])
+p["name"]                 # 'Asha'
+p["city"]                 # KeyError
+p.get("city")             # None
+p.get("city", "NA")       # 'NA'
+"name" in p               # True  (tests keys only)
+len(p)                    # 2</code></pre>
+<h3>3.2 Modification</h3>
+<pre><code>p["city"] = "Pune"        # insert (key new) or update (key exists)
+p.update({"age": 26, "job": "DA"})
+p.pop("job")              # removes, returns 'DA'
+del p["city"]
+p.setdefault("tags", [])  # insert default only if missing, return value
+p.clear()</code></pre>
+<h3>3.3 Iteration</h3>
+<pre><code>for k in p: ...                    # keys
+for v in p.values(): ...
+for k, v in p.items(): ...         # most common
+sorted(p.items(), key=lambda kv: kv[1], reverse=True)  # sort by value</code></pre>
+<h3>3.4 Standard patterns</h3>
+<pre><code># Frequency count
+counts = {}
+for ch in "banana":
+    counts[ch] = counts.get(ch, 0) + 1     # {'b':1,'a':3,'n':2}
+
+# Grouping
+groups = {}
+for w in ["apple", "avocado", "banana"]:
+    groups.setdefault(w[0], []).append(w)  # {'a':[...],'b':[...]}
+
+# Comprehension and inversion
+{x: x**2 for x in range(4)}                # {0:0,1:1,2:4,3:9}
+{v: k for k, v in {"a": 1, "b": 2}.items()}
+
+# Nested data (JSON-like)
+d = {"id": 1, "scores": [80, 90], "info": {"city": "Pune"}}
+d["info"]["city"]                          # 'Pune'
+d["scores"][1]                             # 90</code></pre>
+<p>A list of dictionaries is how tabular data is represented in plain Python, and how a DataFrame row converts to Python, which is why this pattern matters for data science.</p>
+
+<h2>4. Sets</h2>
+<div class="def"><b>Definition:</b> a set is an unordered, mutable collection of unique, hashable elements, written <code>{x, y}</code>. Membership test is O(1) on average.</div>
+<pre><code>s = {1, 2, 2, 3}          # {1, 2, 3} duplicates vanish
+e = set()                 # {} would create an empty dict
+s.add(4); s.discard(9)    # discard never errors; remove raises KeyError
+list(set([3,1,3,2]))      # deduplicate (order not guaranteed)
+2 in s                    # True, fast
+
+a, b = {1, 2, 3}, {3, 4}
+a | b      # union          {1,2,3,4}
+a &amp; b      # intersection   {3}
+a - b      # difference     {1,2}
+a ^ b      # symmetric diff {1,2,4}
+a &lt;= b     # is subset?     False</code></pre>
+<p><b>Use sets for:</b> removing duplicates, fast &ldquo;have I seen this?&rdquo; checks (<code>x in a_list</code> is O(n), <code>x in a_set</code> is O(1)), and comparing groups of items. Sets have no indexing or slicing.</p>
+
+<h2>5. Choosing the right structure</h2>
+<div class="tw"><table><tr><th></th><th>list</th><th>tuple</th><th>dict</th><th>set</th></tr>
+<tr><td>Literal</td><td><code>[1,2]</code></td><td><code>(1,2)</code></td><td><code>{"k":1}</code></td><td><code>{1,2}</code></td></tr>
+<tr><td>Mutable</td><td>yes</td><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><td>Ordered</td><td>yes</td><td>yes</td><td>insertion order</td><td>no</td></tr>
+<tr><td>Duplicates</td><td>allowed</td><td>allowed</td><td>unique keys</td><td>no</td></tr>
+<tr><td>Access</td><td>index</td><td>index</td><td>key</td><td>membership</td></tr>
+<tr><td>Lookup cost</td><td>O(n) search</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Typical use</td><td>sequence of records</td><td>fixed record, dict key</td><td>labelled data, counts</td><td>uniqueness, set math</td></tr></table></div>
+
+<h2>6. Functions</h2>
+<div class="def"><b>Definition:</b> a function is a named block of code, defined with <code>def</code>, that accepts parameters, performs a computation and returns a value (<code>None</code> if no <code>return</code> executes). Functions are objects and can be passed around like any value.</div>
+<p><b>Parameter vs argument.</b> A parameter is the name in the definition. An argument is the value supplied at the call.</p>
+<pre><code>def area(length, width=1):     # length, width = parameters
+    """Return the area of a rectangle."""   # docstring
+    return length * width
+
+area(5, 3)           # 15   positional arguments
+area(width=3, length=5)  # 15 keyword arguments, any order
+area(4)              # 4    default used</code></pre>
+<h3>6.1 return versus print</h3>
+<p><code>print</code> displays text and returns None. <code>return</code> sends a value back to the caller and ends the function immediately. Code after <code>return</code> never runs. Multiple values are returned as a tuple: <code>return lo, hi</code>.</p>
+<h3>6.2 Flexible arguments</h3>
+<pre><code>def total(*nums):          # nums is a tuple of all extra positional args
+    return sum(nums)
+total(1, 2, 3)             # 6
+
+def show(**opts):          # opts is a dict of extra keyword args
+    return opts
+show(a=1, b=2)             # {'a': 1, 'b': 2}
+
+def f(a, b, *args, key=None, **kw): ...   # order of parameter kinds
+
+nums = [4, 5]
+area(*nums)                # unpack list into arguments: area(4, 5)</code></pre>
+<h3>6.3 Scope: the LEGB rule</h3>
+<p>Python looks up a name in this order: <b>L</b>ocal (inside the function), <b>E</b>nclosing (outer function), <b>G</b>lobal (module level), <b>B</b>uilt-in. Assigning to a name inside a function creates a new local variable; it does not change the global one.</p>
+<pre><code>x = 10
+def f():
+    x = 5          # new local x
+    return x
+f(); print(x)      # 5, then 10
+
+def g():
+    print(x)       # reads global x -> 10
+
+def h():
+    print(x)       # UnboundLocalError: x is assigned below, so it is local
+    x = 1
+def k():
+    global x       # explicit permission to rebind the global
+    x = 99         # (prefer passing parameters and returning instead)</code></pre>
+<h3>6.4 Arguments are passed by object reference</h3>
+<p>A function receives a reference to the same object. Mutating a mutable argument inside the function is visible outside; rebinding the parameter name is not.</p>
+<pre><code>def add_item(lst):
+    lst.append(1)        # mutates caller's list
+def rebind(lst):
+    lst = [99]           # only changes the local name
+a = []
+add_item(a); rebind(a)
+print(a)                 # [1]</code></pre>
+<div class="note"><b>Mutable default argument bug:</b> <code>def f(x, bucket=[])</code> creates the list once at definition time, so it persists across calls. Correct form: <code>def f(x, bucket=None): if bucket is None: bucket = []</code>.</div>
+<h3>6.5 Lambda, map, filter</h3>
+<div class="def"><b>Definition:</b> a lambda is an anonymous single-expression function: <code>lambda params: expression</code>.</div>
+<pre><code>sq = lambda x: x * x
+list(map(lambda x: x*2, [1,2,3]))          # [2,4,6]
+list(filter(lambda x: x &gt; 1, [1,2,3]))     # [2,3]
+sorted(people, key=lambda p: p["age"])     # most common use</code></pre>
+<p>Prefer comprehensions over <code>map</code>/<code>filter</code> when readability is equal. Use lambdas mainly as short <code>key=</code> functions.</p>
+<h3>6.6 Good function design</h3>
+<ul><li>One function does one job and has a verb name (<code>compute_mean</code>).</li><li>Prefer returning values over printing or changing globals.</li><li>Write a docstring stating inputs, output and edge cases.</li></ul>
+
+<h2>7. Error reference</h2>
+<div class="tw"><table><tr><th>Error</th><th>Typical cause</th></tr>
+<tr><td>IndexError</td><td>index outside <code>-len..len-1</code></td></tr>
+<tr><td>KeyError</td><td>missing dict key, use <code>.get()</code> or check <code>in</code></td></tr>
+<tr><td>TypeError: unhashable type</td><td>list or dict used as a dict key or set member</td></tr>
+<tr><td>TypeError: ... does not support item assignment</td><td>modifying a tuple or string</td></tr>
+<tr><td>ValueError</td><td><code>remove</code>/<code>index</code> of absent value, bad conversion</td></tr>
+<tr><td>UnboundLocalError</td><td>name assigned inside function but read before assignment</td></tr>
+<tr><td>Unexpected <code>None</code></td><td>function without return, or using result of <code>sort()</code>/<code>append()</code></td></tr></table></div>
+
+<h2>8. Exercises</h2>
+<p class="lead">Attempt every problem without looking. Answers are one possible solution.</p>
+<details><summary>1. Second largest value in a list without using max or sort of the whole list twice</summary><pre><code>a = [4, 9, 2, 7, 9]
+u = sorted(set(a))
+print(u[-2])      # 7 (second largest distinct)</code></pre></details>
+<details><summary>2. Remove duplicates from a list, preserving order</summary><pre><code>seen, out = set(), []
+for x in [3,1,3,2,1]:
+    if x not in seen:
+        seen.add(x); out.append(x)
+print(out)        # [3,1,2]</code></pre></details>
+<details><summary>3. Rotate a list left by k positions</summary><pre><code>def rotate(a, k):
+    k %= len(a)
+    return a[k:] + a[:k]
+rotate([1,2,3,4,5], 2)   # [3,4,5,1,2]</code></pre></details>
+<details><summary>4. Flatten a nested list [[1,2],[3],[4,5]]</summary><pre><code>[x for sub in nested for x in sub]</code></pre></details>
+<details><summary>5. Word frequency, then print the 3 most common words</summary><pre><code>text = "the cat and the hat and the bat"
+c = {}
+for w in text.split():
+    c[w] = c.get(w, 0) + 1
+top = sorted(c.items(), key=lambda kv: kv[1], reverse=True)[:3]
+print(top)        # [('the',3),('and',2),('cat',1)]</code></pre></details>
+<details><summary>6. Anagram test as a function</summary><pre><code>def is_anagram(a, b):
+    return sorted(a.lower()) == sorted(b.lower())</code></pre></details>
+<details><summary>7. Two-sum: indexes of two numbers adding to target (use a dict, O(n))</summary><pre><code>def two_sum(a, target):
+    seen = {}
+    for i, x in enumerate(a):
+        if target - x in seen:
+            return seen[target - x], i
+        seen[x] = i
+two_sum([2,7,11,15], 9)   # (0, 1)</code></pre></details>
+<details><summary>8. Group words by length into a dict of lists</summary><pre><code>g = {}
+for w in ["a","bb","cc","d","eee"]:
+    g.setdefault(len(w), []).append(w)
+# {1:['a','d'], 2:['bb','cc'], 3:['eee']}</code></pre></details>
+<details><summary>9. Elements common to two lists and elements in exactly one of them</summary><pre><code>a, b = {1,2,3,4}, {3,4,5}
+print(a &amp; b, a ^ b)    # {3,4} {1,2,5}</code></pre></details>
+<details><summary>10. Function returning mean, median and mode of a list</summary><pre><code>def stats(a):
+    s = sorted(a); n = len(s)
+    mean = sum(s) / n
+    median = s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2
+    counts = {}
+    for x in s: counts[x] = counts.get(x, 0) + 1
+    mode = max(counts, key=counts.get)
+    return mean, median, mode</code></pre></details>
+<details><summary>11. Predict the output, then run it</summary><pre><code>def f(x, acc=[]):
+    acc.append(x); return acc
+print(f(1)); print(f(2))</code></pre><p>Output: <code>[1]</code> then <code>[1, 2]</code>. The default list is created once. Fix with <code>acc=None</code>.</p></details>
+<details><summary>12. Student records: list of dicts, find the topper and the class average</summary><pre><code>st = [{"n":"A","m":80},{"n":"B","m":92},{"n":"C","m":70}]
+top = max(st, key=lambda s: s["m"])["n"]
+avg = sum(s["m"] for s in st) / len(st)
+print(top, avg)   # B 80.67 (approx)</code></pre></details>
+
+<h2>9. Self-test before moving on</h2>
+<ul><li>State, without notes, which of list, tuple, dict, set are mutable and which are hashable.</li><li>Explain why <code>b = a</code> followed by <code>b.append(1)</code> changes <code>a</code>.</li><li>Explain why dictionary lookup is O(1) but list search is O(n).</li><li>Write the frequency-count pattern from memory.</li><li>Explain LEGB and the mutable default argument bug.</li></ul>
+<p class="lead">If you can do all five, Day 2 is done. Day 3: comprehensions in depth, files, exceptions and modules.</p>
+</main>
+</body>
+</html>

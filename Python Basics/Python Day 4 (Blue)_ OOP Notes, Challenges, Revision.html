@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 4: OOP Strict Notes, Challenges and Revision</title>
+<meta name="claude:search" content="Dense textbook-style Python notes on object-oriented programming: classes, instances, self, init, instance class and static methods, dunder methods, encapsulation and properties, inheritance with super, composition, dataclasses, followed by 10 challenge problems with answers and a revision section. Resembles university lecture notes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1a1f1c;--mute:#596259;--line:#d8dcd6;--acc:#1b5e8a;--accbg:#e6f0f7;--code:#12181d;--codeink:#dbe7ef;--note:#fdf3dc;--noteink:#5e4300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--card:#171b1e;--ink:#e5eaec;--mute:#9aa7ad;--line:#2b3338;--acc:#6bb6e8;--accbg:#172733;--code:#0a0d0f;--codeink:#cfe0ea;--note:#352b10;--noteink:#f1d48f}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:18px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .2em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.6em 0 .3em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.55em 0}
+.lead{color:var(--mute)}
+.def{border-left:4px solid var(--acc);background:var(--accbg);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.note{background:var(--note);color:var(--noteink);padding:9px 14px;margin:12px 0;border-radius:6px;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.9rem;font-family:system-ui,sans-serif}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:12.5px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details pre{margin:8px 0 2px}
+ul{padding-left:22px}li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Python Day 4: OOP Strict Notes, Challenges and Revision</h1>
+<p class="lead">Part A is reference notes. Part B is the challenge set. Part C is rapid revision. Use the green lesson first if classes are new to you.</p>
+
+<h2>Part A. Notes</h2>
+<h3>A1. Classes and objects</h3>
+<div class="def"><b>Definition:</b> a class is a user-defined type that bundles state (attributes) and behaviour (methods). An object (instance) is a concrete value of that type. Everything in Python is an object, including ints, functions and classes themselves.</div>
+<svg viewBox="0 0 440 130" role="img" aria-label="Instance attribute lookup"><rect class="sh" x="10" y="10" width="140" height="40" rx="4"/><text x="22" y="28">instance a</text><text x="22" y="43">name = "Asha"</text><rect class="sh" x="10" y="70" width="140" height="40" rx="4"/><text x="22" y="88">instance b</text><text x="22" y="103">name = "Ravi"</text><path class="ln" d="M150 30h60v40M150 90h60v-20"/><rect class="sh" x="210" y="40" width="220" height="70" rx="4"/><text x="222" y="58">class Student</text><text x="222" y="75">school = "Greenfield"</text><text x="222" y="92">average(self), __str__(self)</text></svg>
+<p><b>Attribute lookup order:</b> Python looks in the instance first, then the class, then parent classes. Methods are found on the class and bound to the instance on access.</p>
+<pre><code>class Point:
+    dims = 2                           # class attribute (shared)
+    def __init__(self, x, y):          # initializer, runs after object creation
+        self.x, self.y = x, y          # instance attributes (per object)
+p = Point(1, 2)
+p.x, Point.dims, p.dims                # 1, 2, 2
+type(p) is Point; isinstance(p, Point) # True, True
+vars(p)                                # {'x': 1, 'y': 2}
+setattr(p, "z", 5); getattr(p, "z"); hasattr(p, "w")</code></pre>
+<div class="note"><b>self</b> is an ordinary first parameter, by convention named self. <code>p.method(a)</code> is sugar for <code>Point.method(p, a)</code>. Technically <code>__new__</code> creates the object and <code>__init__</code> initialises it; <code>__init__</code> must return None.</div>
+<p><b>Pitfall: mutable class attributes.</b> A list defined in the class body is shared by every instance. Create mutable state inside <code>__init__</code>. Likewise, assigning <code>p.dims = 3</code> creates an instance attribute that shadows the class one; it does not modify the class.</p>
+
+<h3>A2. Three kinds of methods</h3>
+<div class="tw"><table><tr><th>Kind</th><th>Decorator</th><th>First parameter</th><th>Use</th></tr>
+<tr><td>Instance</td><td>none</td><td><code>self</code></td><td>work on one object&rsquo;s data</td></tr>
+<tr><td>Class</td><td><code>@classmethod</code></td><td><code>cls</code></td><td>alternative constructors, class-level data</td></tr>
+<tr><td>Static</td><td><code>@staticmethod</code></td><td>none</td><td>utility grouped with the class, needs neither</td></tr></table></div>
+<pre><code>class Temp:
+    def __init__(self, c): self.c = c
+    @classmethod
+    def from_f(cls, f):                # alternative constructor
+        return cls((f - 32) * 5 / 9)
+    @staticmethod
+    def is_valid(c): return c &gt;= -273.15
+Temp.from_f(212).c      # 100.0</code></pre>
+
+<h3>A3. Special (dunder) methods</h3>
+<p>Dunder methods let your objects work with Python&rsquo;s syntax and built-ins (the data model). You define them; Python calls them.</p>
+<div class="tw"><table><tr><th>Method</th><th>Triggered by</th><th>Notes</th></tr>
+<tr><td><code>__init__</code></td><td><code>C(...)</code></td><td>initialise state</td></tr>
+<tr><td><code>__str__</code></td><td><code>print(o)</code>, <code>str(o)</code></td><td>readable, for users</td></tr>
+<tr><td><code>__repr__</code></td><td><code>repr(o)</code>, REPL, lists</td><td>unambiguous, for developers; fallback for str</td></tr>
+<tr><td><code>__len__</code></td><td><code>len(o)</code></td><td>also makes empty object falsy</td></tr>
+<tr><td><code>__getitem__</code></td><td><code>o[i]</code></td><td>enables indexing and iteration</td></tr>
+<tr><td><code>__eq__</code>, <code>__lt__</code></td><td><code>==</code>, <code>&lt;</code></td><td>defining <code>__eq__</code> alone removes default hashing</td></tr>
+<tr><td><code>__add__</code></td><td><code>o + p</code></td><td>operator overloading</td></tr>
+<tr><td><code>__iter__</code>, <code>__next__</code></td><td><code>for x in o</code></td><td>iterator protocol</td></tr>
+<tr><td><code>__call__</code></td><td><code>o(...)</code></td><td>callable objects</td></tr>
+<tr><td><code>__enter__</code>, <code>__exit__</code></td><td><code>with o:</code></td><td>context managers</td></tr></table></div>
+<pre><code>class Vec:
+    def __init__(self, x, y): self.x, self.y = x, y
+    def __repr__(self): return f"Vec({self.x}, {self.y})"
+    def __add__(self, o): return Vec(self.x + o.x, self.y + o.y)
+    def __eq__(self, o): return (self.x, self.y) == (o.x, o.y)
+    def __hash__(self): return hash((self.x, self.y))
+Vec(1,2) + Vec(3,4)    # Vec(4, 6)</code></pre>
+
+<h3>A4. Encapsulation and properties</h3>
+<p>Python has no true private members; it uses conventions. <code>_name</code> means &ldquo;internal, do not touch&rdquo;. <code>__name</code> triggers name mangling (stored as <code>_Class__name</code>) to avoid clashes in subclasses; it is not security.</p>
+<pre><code>class Account:
+    def __init__(self, bal): self._bal = bal
+    @property
+    def balance(self):                 # read like an attribute: a.balance
+        return self._bal
+    @balance.setter
+    def balance(self, v):              # validated write: a.balance = 5
+        if v &lt; 0: raise ValueError("negative")
+        self._bal = v</code></pre>
+<p>Properties let you start with a plain attribute and add validation later without changing callers.</p>
+
+<h3>A5. Inheritance</h3>
+<div class="def"><b>Definition:</b> inheritance lets a subclass acquire attributes and methods of a base class (&ldquo;is-a&rdquo; relationship). The subclass may extend or override them. <code>super()</code> accesses the parent via the method resolution order (MRO).</div>
+<svg viewBox="0 0 400 120" role="img" aria-label="Inheritance tree"><rect class="sh" x="150" y="8" width="100" height="28" rx="4"/><text x="175" y="27">Animal</text><path class="ln" d="M200 36v18M80 54h240M80 54v16M320 54v16"/><rect class="sh" x="30" y="70" width="100" height="28" rx="4"/><text x="62" y="89">Dog</text><rect class="sh" x="270" y="70" width="100" height="28" rx="4"/><text x="302" y="89">Cat</text></svg>
+<pre><code>class Animal:
+    def __init__(self, name): self.name = name
+    def speak(self): raise NotImplementedError   # abstract-style contract
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+    def speak(self): return "Woof"
+Dog.__mro__                  # (Dog, Animal, object)
+issubclass(Dog, Animal); isinstance(Dog("a","b"), Animal)</code></pre>
+<p><b>Polymorphism:</b> different classes respond to the same method name, so calling code needn&rsquo;t know the exact type. <code>for a in animals: a.speak()</code> works for any mix. Python relies on duck typing: if it has the method, it works.</p>
+<p><b>Composition vs inheritance:</b> use inheritance for &ldquo;is-a&rdquo; (Dog is an Animal), composition for &ldquo;has-a&rdquo; (Tracker has Expenses). When in doubt, prefer composition; deep inheritance trees become brittle.</p>
+
+<h3>A6. Dataclasses</h3>
+<pre><code>from dataclasses import dataclass, field
+@dataclass(order=True)
+class Item:
+    name: str
+    price: float = 0.0
+    tags: list = field(default_factory=list)   # safe mutable default
+Item("pen", 5)          # auto __init__, __repr__, __eq__, ordering
+</code></pre>
+<p>Use dataclasses for classes that mostly hold data. They generate boilerplate methods for you.</p>
+
+<h2>Part B. Challenge set</h2>
+<p class="lead">Time-box 15 minutes each. These mirror real screening problems.</p>
+<details><summary>B1. Stack class with push, pop, peek, is_empty, and __len__. Pop on empty raises IndexError.</summary><pre><code>class Stack:
+    def __init__(self): self._d = []
+    def push(self, x): self._d.append(x)
+    def pop(self):
+        if not self._d: raise IndexError("empty stack")
+        return self._d.pop()
+    def peek(self): return self._d[-1]
+    def is_empty(self): return not self._d
+    def __len__(self): return len(self._d)</code></pre></details>
+<details><summary>B2. Predict the output and explain</summary><pre><code>class A:
+    items = []
+    def add(self, x): self.items.append(x)
+a, b = A(), A()
+a.add(1); b.add(2)
+print(a.items, b.items)</code></pre><p>Prints <code>[1, 2] [1, 2]</code>. The list is a class attribute shared by all instances. Fix: create <code>self.items = []</code> in <code>__init__</code>.</p></details>
+<details><summary>B3. Vector class supporting +, -, scalar *, ==, abs() (length) and a readable repr</summary><pre><code>class Vec:
+    def __init__(self, x, y): self.x, self.y = x, y
+    def __add__(s, o): return Vec(s.x+o.x, s.y+o.y)
+    def __sub__(s, o): return Vec(s.x-o.x, s.y-o.y)
+    def __mul__(s, k): return Vec(s.x*k, s.y*k)
+    def __eq__(s, o): return (s.x, s.y) == (o.x, o.y)
+    def __abs__(s): return (s.x**2 + s.y**2) ** 0.5
+    def __repr__(s): return f"Vec({s.x}, {s.y})"
+abs(Vec(3,4))    # 5.0</code></pre></details>
+<details><summary>B4. Account with a validated balance property and a transaction history list</summary><pre><code>class Account:
+    def __init__(self, bal=0):
+        self._bal = 0; self.history = []
+        self.deposit(bal)
+    @property
+    def balance(self): return self._bal
+    def deposit(self, x):
+        if x &lt; 0: raise ValueError("negative deposit")
+        self._bal += x; self.history.append(("dep", x))
+    def withdraw(self, x):
+        if x &gt; self._bal: raise ValueError("insufficient")
+        self._bal -= x; self.history.append(("wd", x))</code></pre></details>
+<details><summary>B5. Shape hierarchy: Shape (area abstract), Circle, Rect. Sum areas of a mixed list.</summary><pre><code>import math
+class Shape:
+    def area(self): raise NotImplementedError
+class Circle(Shape):
+    def __init__(s, r): s.r = r
+    def area(s): return math.pi * s.r**2
+class Rect(Shape):
+    def __init__(s, w, h): s.w, s.h = w, h
+    def area(s): return s.w * s.h
+sum(sh.area() for sh in [Circle(1), Rect(2, 3)])   # 9.14...</code></pre></details>
+<details><summary>B6. Make a class iterable: Countdown(n) yields n, n-1, ... 1 in a for loop</summary><pre><code>class Countdown:
+    def __init__(self, n): self.n = n
+    def __iter__(self):
+        n = self.n
+        while n &gt; 0:
+            yield n
+            n -= 1
+list(Countdown(3))    # [3, 2, 1]</code></pre></details>
+<details><summary>B7. Predict: what does this print, and why?</summary><pre><code>class P:
+    def __init__(self): self.x = 1
+class C(P):
+    def __init__(self): self.y = 2
+c = C()
+print(hasattr(c, "x"))</code></pre><p><code>False</code>. C overrode <code>__init__</code> without calling <code>super().__init__()</code>, so P&rsquo;s initialiser never ran.</p></details>
+<details><summary>B8. LRU-style cache class with capacity: get(key), put(key, value), evict oldest when full (use dict order)</summary><pre><code>class Cache:
+    def __init__(self, cap): self.cap, self.d = cap, {}
+    def get(self, k):
+        if k not in self.d: return None
+        v = self.d.pop(k); self.d[k] = v      # move to newest
+        return v
+    def put(self, k, v):
+        self.d.pop(k, None)
+        if len(self.d) &gt;= self.cap:
+            self.d.pop(next(iter(self.d)))    # oldest
+        self.d[k] = v</code></pre></details>
+<details><summary>B9. Make a class usable as a context manager that times a block</summary><pre><code>import time
+class Timer:
+    def __enter__(self):
+        self.t = time.time(); return self
+    def __exit__(self, *exc):
+        print("took", round(time.time() - self.t, 3)); return False
+with Timer(): sum(range(10**6))</code></pre></details>
+<details><summary>B10. Refactor: convert the Day 4 Expense class to a dataclass, and make Tracker support len() and iteration</summary><pre><code>from dataclasses import dataclass
+@dataclass
+class Expense:
+    title: str; amount: float; category: str
+class Tracker:
+    def __init__(self): self.items = []
+    def __len__(self): return len(self.items)
+    def __iter__(self): return iter(self.items)</code></pre></details>
+
+<h2>Part C. Revision</h2>
+<h3>C1. One-page summary</h3>
+<div class="tw"><table><tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Class vs object</td><td>blueprint vs instance; every instance has its own <code>self</code></td></tr>
+<tr><td>__init__</td><td>initialiser; set instance attributes via <code>self.x = ...</code></td></tr>
+<tr><td>Attributes</td><td>instance beats class in lookup; mutable class attrs are shared</td></tr>
+<tr><td>Methods</td><td>instance (self), <code>@classmethod</code> (cls), <code>@staticmethod</code></td></tr>
+<tr><td>Dunder</td><td>__str__ users, __repr__ developers, __eq__/__hash__ together</td></tr>
+<tr><td>Encapsulation</td><td>_name convention, property for validated access</td></tr>
+<tr><td>Inheritance</td><td>call <code>super().__init__()</code>; override to specialise; is-a</td></tr>
+<tr><td>Composition</td><td>has-a; usually more flexible than inheritance</td></tr></table></div>
+<h3>C2. Rapid-fire questions</h3>
+<details><summary>What does self refer to?</summary><p>The specific instance the method is being called on.</p></details>
+<details><summary>Why can you call a.average() with no arguments although the method has self?</summary><p>Python binds the instance automatically as the first argument.</p></details>
+<details><summary>Difference between __str__ and __repr__?</summary><p><code>__str__</code> is the readable display; <code>__repr__</code> is the unambiguous developer form. If only repr exists, str falls back to it.</p></details>
+<details><summary>What is shared across instances: class attribute or instance attribute?</summary><p>The class attribute.</p></details>
+<details><summary>What happens if a subclass defines __init__ and forgets super().__init__()?</summary><p>The parent&rsquo;s attributes are never set.</p></details>
+<details><summary>When to use @classmethod?</summary><p>For alternative constructors or operations on class-level state; it receives <code>cls</code>.</p></details>
+<details><summary>What does @property give you?</summary><p>Attribute-style access backed by methods, so you can validate or compute on read and write.</p></details>
+<details><summary>What does isinstance(x, Parent) return for a child instance?</summary><p>True.</p></details>
+<details><summary>Inheritance or composition: Car and Engine?</summary><p>Composition (a car has an engine).</p></details>
+<details><summary>What is duck typing?</summary><p>Behaviour matters, not declared type: if an object has the needed methods, it can be used.</p></details>
+<h3>C3. Self-test before Day 5</h3>
+<ul><li>Write a class with __init__, a method, __str__ and a class attribute from memory.</li><li>Build a subclass that overrides a method and calls super().</li><li>Explain the shared-list class attribute bug and its fix.</li><li>Rebuild the expense tracker without looking, then add a delete method.</li></ul>
+<p class="lead">That completes your pure-Python week. Next is NumPy and Pandas, where you will use classes (DataFrame, Series) without writing them.</p>
+</main>
+</body>
+</html>

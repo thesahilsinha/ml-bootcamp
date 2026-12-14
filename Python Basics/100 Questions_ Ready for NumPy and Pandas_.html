@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>100 Questions: Are You Ready for NumPy and Pandas?</title>
+<meta name="claude:search" content="Self-test of 100 Python questions with collapsible answers covering core syntax, data structures, functions, object-oriented programming, files, exceptions, modules and concepts needed before learning NumPy and Pandas. Includes a readiness scorecard where you mark each question as known.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1a1f1c;--mute:#596259;--line:#d8dcd6;--acc:#1b5e8a;--accbg:#e6f0f7;--ok:#e1f3e8;--okline:#1f7a4d;--code:#12181d;--codeink:#dbe7ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--card:#171b1e;--ink:#e5eaec;--mute:#9aa7ad;--line:#2b3338;--acc:#6bb6e8;--accbg:#172733;--ok:#143325;--okline:#5fd08f;--code:#0a0d0f;--codeink:#cfe0ea}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+main{max-width:780px;margin:0 auto;padding:12px 16px 70px}
+h1{font-size:1.75rem;line-height:1.2;margin:.5em 0 .2em}
+.lead{color:var(--mute)}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0;font:14px system-ui,sans-serif}
+#bar .tr{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+#bar i{display:block;height:100%;width:0;background:var(--okline);transition:width .2s}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+button{font:13px system-ui,sans-serif;padding:6px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;cursor:pointer}
+h2{font:700 1.15rem system-ui,sans-serif;color:var(--acc);margin:1.8em 0 .4em;border-bottom:2px solid var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:7px 0;padding:8px 12px}
+details.k{background:var(--ok);border-color:var(--okline)}
+summary{cursor:pointer;font:600 .97rem system-ui,sans-serif}
+.a{margin-top:8px;font-size:.95rem}
+.a pre{background:var(--code);color:var(--codeink);padding:9px 12px;border-radius:7px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:6px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+.mk{margin-top:6px}
+#res{font-family:system-ui,sans-serif;background:var(--accbg);border-radius:8px;padding:10px 14px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>100 Questions: Ready for NumPy and Pandas?</h1>
+<p class="lead">Answer each question aloud or on paper <b>before</b> opening it. Inside each answer, tap &ldquo;I knew it&rdquo; to mark it green. Your readiness score updates at the top. Aim for 85 or more green, then repeat the red ones tomorrow.</p>
+<div id="bar"><span id="sc">0 / 100 known</span><div class="tr"><i id="pb"></i></div></div>
+<div class="btns"><button id="exp">Open all</button><button id="col">Close all</button><button id="rst">Reset marks</button></div>
+<div id="out"></div>
+<div id="res"><b>Scorecard.</b> 85 to 100: start NumPy now. 65 to 84: revise the red sections, then start. Below 65: redo the blue and green pages for the weakest days first.</div>
+</main>
+<script>
+var S=[
+["Python basics",[
+["What is the difference between = and ==?","`=` assigns a value to a name. `==` compares two values and gives True or False."],
+["What does int(\"3.5\") do?","Raises ValueError. Use `int(float(\"3.5\"))`, which gives 3."],
+["What are 7 // 2 and -7 // 2?","3 and -4. Floor division rounds down toward negative infinity."],
+["What are 7 % 3 and -7 % 3?","1 and 2. The result takes the sign of the divisor."],
+["Why is 0.1 + 0.2 == 0.3 False?","Floats are stored in binary and 0.1 cannot be represented exactly. The sum is 0.30000000000000004. Compare with a tolerance, such as `math.isclose`."],
+["List the falsy values.","`0`, `0.0`, `\"\"`, `[]`, `{}`, `set()`, `()`, `None`, `False`. Everything else is truthy."],
+["What does `0 or 5` return? And `3 and 7`?","5 and 7. `or`/`and` short-circuit and return an operand, not just True/False."],
+["What type does input() return?","Always `str`. Convert with `int()` or `float()`."],
+["What does list(range(2, 10, 3)) give?","`[2, 5, 8]`. Start included, stop excluded, step 3."],
+["Difference between `is` and `==`?","`==` tests equal values. `is` tests that both names refer to the very same object."],
+["What does s[::-1] do?","Returns a reversed copy of the sequence."],
+["What does it mean that strings are immutable?","You cannot change a character in place. `s[0] = \"x\"` raises TypeError. String methods return new strings."],
+["Format x = 3.14159 to two decimals in an f-string.","`f\"{x:.2f}\"` gives `3.14`."],
+["Difference between break, continue and pass?","`break` exits the loop. `continue` skips to the next iteration. `pass` does nothing and is a placeholder."],
+["Why use `while True:` with `break`?","For loops where the exit condition is found in the middle, such as repeating input until it is valid."]]],
+["Data structures",[
+["List versus tuple?","Both ordered. A list is mutable; a tuple is immutable and can be a dict key if its elements are hashable."],
+["How do you create an empty set?","`set()`. `{}` creates an empty dict."],
+["What may be a dictionary key?","Any hashable (immutable) object: str, int, float, tuple of hashables. Not list, dict or set."],
+["Difference between d[k] and d.get(k)?","`d[k]` raises KeyError if missing. `.get(k)` returns None, or a default you supply."],
+["Remove duplicates from a list while preserving order.","`list(dict.fromkeys(a))`, or a loop with a `seen` set."],
+["If a = [1,2,3]; b = a; b.append(4), what is a?","`[1, 2, 3, 4]`. Both names refer to the same list."],
+["Name three ways to make a shallow copy of a list.","`a.copy()`, `a[:]`, `list(a)`."],
+["When do you need copy.deepcopy?","When the list contains mutable objects (nested lists or dicts) that must not be shared with the copy."],
+["What does a.sort() return?","`None`. It sorts in place, so `a = a.sort()` destroys the list."],
+["Difference between sorted(a) and a.sort()?","`sorted` returns a new list from any iterable. `.sort()` mutates a list and returns None."],
+["What does [x*2 for x in range(3)] give?","`[0, 2, 4]`."],
+["Flatten [[1,2],[3,4]] with a comprehension.","`[x for row in m for x in row]` gives `[1,2,3,4]`. The outer loop comes first."],
+["What does [1,2,3,4,5][1:4] give?","`[2, 3, 4]`. Stop index is excluded."],
+["What are a[-1] and a[-len(a)]?","The last element and the first element."],
+["What does enumerate do?","Yields `(index, value)` pairs: `for i, x in enumerate(a)`."],
+["What does zip do?","Pairs elements of several iterables: `zip([1,2],\"ab\")` yields `(1,'a'), (2,'b')`. It stops at the shortest."],
+["How do you loop over keys and values of a dict?","`for k, v in d.items():`."],
+["Write the dictionary counting pattern.","`c[x] = c.get(x, 0) + 1` inside a loop. Or `collections.Counter`."],
+["Give the set operators for union, intersection, difference.","`a | b`, `a & b`, `a - b`. Symmetric difference is `a ^ b`."],
+["Why is membership testing fast on a set?","Sets use hash tables, so lookup is O(1) on average instead of scanning."],
+["Why is a.pop(0) slower than a.pop()?","Removing the first item shifts every other element, so O(n). Removing the last is O(1)."],
+["Swap two variables in one line.","`a, b = b, a`."],
+["What does `first, *rest = [1,2,3,4]` do?","`first = 1`, `rest = [2, 3, 4]`. The star collects the remainder into a list."],
+["Invert {\"a\":1,\"b\":2} with a comprehension.","`{v: k for k, v in d.items()}` gives `{1:'a', 2:'b'}`."],
+["Why is `[[0]*3]*2` a bug for a grid?","Both rows are the same list object. Use `[[0]*3 for _ in range(2)]`."],
+["Find the dict with the largest \"age\" in a list of dicts.","`max(people, key=lambda p: p[\"age\"])`."],
+["Sort by department ascending, then pay descending.","`sorted(rows, key=lambda r: (r[\"dept\"], -r[\"pay\"]))`."],
+["Why prefer a generator over a list for 10 million values?","A generator yields items one at a time, so memory stays constant. A list stores them all."]]],
+["Functions and scope",[
+["Parameter versus argument?","A parameter is the name in the definition. An argument is the value passed in the call."],
+["Difference between print and return?","`print` displays text and returns None. `return` hands a value back and ends the function."],
+["What does a function without return give back?","`None`."],
+["Why is `def f(x, items=[])` dangerous?","The default list is created once and shared across calls. Use `items=None` and create the list inside."],
+["What do *args and **kwargs collect?","`*args` gathers extra positional arguments into a tuple. `**kwargs` gathers extra keyword arguments into a dict."],
+["What is the LEGB rule?","Name lookup order: Local, Enclosing, Global, Built-in."],
+["When do you need the `global` keyword?","To rebind a global name inside a function. Reading a global does not need it. Prefer parameters and return values."],
+["Positional versus keyword arguments?","Positional are matched by order. Keyword are matched by name, such as `f(b=2, a=1)`."],
+["What is a lambda?","An anonymous function limited to one expression: `lambda x: x*x`."],
+["What do map and filter return in Python 3?","Lazy iterators. Wrap with `list()` to see values."],
+["What is a base case in recursion?","The condition where the function stops calling itself. Without it you get RecursionError."],
+["If a function appends to a list parameter, does the caller see it?","Yes. Arguments are passed by object reference, so mutation is visible. Rebinding the name is not."],
+["What is a docstring?","A string as the first statement of a function, used for documentation, shown by `help()`."],
+["Give an example of passing a function as an argument.","`sorted(words, key=len)`. `len` is passed without brackets."],
+["Why does this raise UnboundLocalError: `def f(): print(x); x = 1`?","Because `x` is assigned in the function, Python treats it as local throughout, and it is read before assignment."]]],
+["Object-oriented programming",[
+["Class versus object?","A class is the blueprint; an object (instance) is one thing built from it."],
+["What is self?","The instance the method is being called on, passed automatically as the first parameter."],
+["What does __init__ do?","Initialises a new object, typically setting instance attributes. It runs automatically on creation."],
+["Class attribute versus instance attribute?","Class attributes are shared by all instances. Instance attributes (set via `self`) belong to one object."],
+["__str__ versus __repr__?","`__str__` is the readable display for users. `__repr__` is the unambiguous developer form and the fallback for str."],
+["What does super() do?","Gives access to the parent class, commonly `super().__init__(...)`."],
+["What is method overriding?","Redefining a parent class method in a subclass so the child behaves differently."],
+["What does isinstance(x, Cls) check?","Whether x is an instance of Cls or any subclass of it."],
+["Why use @property?","To expose a method as an attribute, allowing validation or computation on read and write."],
+["Composition or inheritance for Car and Engine?","Composition: a car has an engine. Inheritance is for is-a relationships."]]],
+["Files, errors and modules",[
+["Why use `with open(...)`?","It closes the file automatically, even if an error occurs."],
+["Difference between modes w and a?","`w` truncates (erases) an existing file. `a` appends to the end."],
+["read() versus readlines() versus looping over the file?","`read` returns one string, `readlines` a list of lines, and looping yields one line at a time, which is best for big files."],
+["What type are values read from a CSV?","Strings. Convert explicitly, for example `float(row[\"price\"])`."],
+["Explain try, except, else, finally.","`try` runs the risky code, `except` handles a matching error, `else` runs if no error, `finally` always runs."],
+["Why catch specific exceptions?","A broad or bare `except` hides unrelated bugs. Catch what you can actually handle."],
+["How do you raise your own error?","`raise ValueError(\"message\")`."],
+["KeyError versus IndexError?","Missing dictionary key versus out-of-range sequence index. Both are LookupErrors."],
+["ValueError versus TypeError?","ValueError: right type, bad value (`int(\"x\")`). TypeError: wrong type (`\"a\" + 1`)."],
+["Name three ways to import.","`import math`, `import math as m`, `from math import sqrt`."],
+["What does `if __name__ == \"__main__\":` do?","Runs the block only when the file is run directly, not when imported."],
+["Module versus package?","A module is one `.py` file. A package is a directory of modules."],
+["What does pip install do?","Downloads and installs a third-party package from PyPI into your environment."],
+["Why use a virtual environment?","To keep each project&rsquo;s packages and versions isolated from others."],
+["json.load versus json.loads?","`load` reads from a file object. `loads` parses a string. `dump`/`dumps` are the writing counterparts."]]],
+["Concepts you need before NumPy and Pandas",[
+["What is the time complexity of two nested loops over n items?","O(n squared). Doubling n roughly quadruples the time."],
+["What is vectorization?","Applying an operation to a whole array at once using optimised compiled code, instead of a Python loop."],
+["Why are NumPy operations faster than Python loops?","Data is stored in contiguous typed memory and loops run in compiled C, avoiding Python&rsquo;s per-element overhead."],
+["Library versus framework?","You call a library. A framework calls your code and imposes its structure."],
+["What is an API?","A defined interface through which software requests services or data from other software."],
+["Which line of a traceback do you read first?","The last line: it names the error type and message. Then look at the line number above it."],
+["Iterable versus iterator?","An iterable can be looped over (list, str). An iterator produces items one by one and remembers its position."],
+["Mean versus median versus mode?","Mean is the average. Median is the middle value when sorted. Mode is the most frequent value. Median resists outliers."],
+["None versus NaN?","`None` is Python&rsquo;s absence-of-value object. `NaN` is a float meaning undefined number, used by Pandas for missing numeric data."],
+["Give an example of mutable versus immutable.","List is mutable (`a.append(1)`). String is immutable (`s.upper()` returns a new string)."],
+["What does a stable sort guarantee?","Items with equal keys keep their original relative order."],
+["What does hashable mean?","The object has a hash that never changes and supports equality, so it can be a dict key or set member."],
+["What is a Jupyter notebook kernel?","The process that runs your code cells and keeps variables in memory. Restarting it clears all variables."],
+["Predict: `a = [1,2]; b = a + [3]; print(a, b)`.","`[1, 2] [1, 2, 3]`. The `+` operator creates a new list."],
+["Predict: `x = [1,2,3]; y = x; x = x + [4]; print(y)`.","`[1, 2, 3]`. `x + [4]` made a new list and rebound x. y still points to the old one."],
+["Predict: `print([i for i in range(5) if i % 2])`.","`[1, 3]`. Odd numbers are truthy."],
+["Predict: `d = {}; d[1] = \"a\"; d[1.0] = \"b\"; print(d)`.","`{1: 'b'}`. 1 and 1.0 are equal and hash the same, so they are one key."]]]
+];
+function esc(s){return s.replace(/&(?!amp;|lt;|gt;|rsquo;)/g,"&amp;").replace(/</g,"&lt;").replace(/`([^`]+)`/g,"<code>$1</code>")}
+var out=document.getElementById("out"),n=0,known={},h="";
+S.forEach(function(sec){h+="<h2>"+sec[0]+" ("+sec[1].length+")</h2>";
+sec[1].forEach(function(q){n++;h+='<details id="d'+n+'"><summary>'+n+". "+esc(q[0])+'</summary><div class="a">'+esc(q[1])+'<div class="mk"><button data-n="'+n+'">I knew it</button></div></div></details>'})});
+out.innerHTML=h;
+function upd(){var c=Object.keys(known).length;document.getElementById("sc").textContent=c+" / "+n+" known";document.getElementById("pb").style.width=(c/n*100)+"%"}
+out.addEventListener("click",function(e){var b=e.target;if(b.tagName!=="BUTTON")return;var i=b.getAttribute("data-n"),d=document.getElementById("d"+i);
+if(known[i]){delete known[i];d.className="";b.textContent="I knew it"}else{known[i]=1;d.className="k";b.textContent="Marked known (tap to undo)"}upd()});
+function all(o){document.querySelectorAll("#out details").forEach(function(d){d.open=o})}
+document.getElementById("exp").onclick=function(){all(true)};document.getElementById("col").onclick=function(){all(false)};
+document.getElementById("rst").onclick=function(){known={};document.querySelectorAll("#out details").forEach(function(d){d.className="";d.querySelector("button").textContent="I knew it"});upd()};
+upd();
+</script>
+</body>
+</html>
