@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 2: Data types and operators</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main>
+<h1>Chapter 2: Data types and operators</h1>
+<p>In Chapter 1 you stored values in variables. Now you will learn what kinds of values there are and what you can do with them.</p>
+
+<h2>2.1 Why types matter</h2>
+<p>Look at the characters 25. Is it an age you can add to, or a house number that is only a label? The computer must know, because the same symbol behaves differently depending on its <strong>data type</strong>. A type says what kind of value something is and which actions make sense for it. You can divide a salary by 12, but dividing a person’s name by 12 means nothing.</p>
+
+<h2>2.2 The four basic types</h2>
+<p><strong>Integers</strong> are whole numbers, positive, negative or zero: 7, -3, 0. Use them to count things, such as students in a class.</p>
+<p><strong>Floating-point numbers</strong>, or floats, have a decimal point: 2.5, -0.75, 3.0. Use them to measure things, such as height. Notice that 3.0 is a float even though its value is whole. Many decimals are stored only approximately, so 0.1 + 0.2 may show a tiny error. That is normal.</p>
+<p><strong>Strings</strong> are text inside quotes: "Asha", "Room 12", "". The last one is an empty string, which contains no characters at all. A space, " ", is not empty.</p>
+<p><strong>Booleans</strong> have only two values, TRUE and FALSE. They record the answer to a yes-or-no question, such as whether a user is logged in.</p>
+<pre>SET students TO 40          // integer
+SET height TO 1.65          // float
+SET city TO "Delhi"         // string
+SET is_open TO FALSE        // boolean</pre>
+
+<h2>2.3 Converting between types</h2>
+<p>Whatever a user types usually arrives as a string. To do maths you must convert it.</p>
+<pre>INPUT text                  // the user types 12
+PRINT text + text           // 1212
+SET number TO INTEGER(text)
+PRINT number + number       // 24</pre>
+<p>Joining strings end to end is called <strong>concatenation</strong>. Converting "twelve" to an integer fails, because the computer expects digits.</p>
+
+<h2>2.4 Arithmetic operators</h2>
+<p>An <strong>operator</strong> is a symbol or word that performs an action. The values it works on are <strong>operands</strong>. In 8 - 3, the operator is - and the operands are 8 and 3.</p>
+<p>You know + - * and /. The new one is <strong>MOD</strong>, the remainder after division. Share 14 sweets among 4 children: each gets 3, and 2 are left, so 14 MOD 4 is 2.</p>
+<p>A related idea is <strong>integer division</strong>, written DIV here, which gives the whole-number part. 14 DIV 4 is 3. Together they are very useful:</p>
+<pre>SET total_minutes TO 135
+SET hours TO total_minutes DIV 60     // 2
+SET minutes TO total_minutes MOD 60   // 15</pre>
+
+<h2>2.5 Order of operations</h2>
+<p>Brackets come first, then * / DIV MOD, then + and -. Operators of equal rank work from left to right.</p>
+<pre>2 + 3 * 4        // 2 + 12 = 14
+(2 + 3) * 4      // 5 * 4  = 20
+20 / 5 * 2       // 4 * 2  = 8</pre>
+<p>When unsure, add brackets. They cost nothing and make your meaning clear.</p>
+
+<h2>2.6 Comparison operators</h2>
+<p>A comparison asks a question and answers with a boolean: = (equal), != (not equal), &gt;, &lt;, &gt;= and &lt;=. For example, 5 &gt; 5 is FALSE but 5 &gt;= 5 is TRUE. In Python, = stores a value and == compares two values. Mixing them up is a classic mistake.</p>
+
+<h2>2.7 Logical operators</h2>
+<p>Logical operators combine booleans. <strong>AND</strong> is true only when both sides are true. <strong>OR</strong> is true when at least one is. <strong>NOT</strong> reverses a value.</p>
+<p>Suppose a ride needs a height of at least 120 cm and a ticket. That is AND. If a discount applies to children or senior citizens, that is OR.</p>
+<pre>SET age TO 70
+SET discount TO age &lt; 12 OR age &gt;= 60
+// FALSE OR TRUE, so discount is TRUE</pre>
+
+<h2>2.8 Worked example: splitting a bill</h2>
+<p><strong>Problem:</strong> friends share a bill in whole rupees. Show each share and the rupees left over.</p>
+<pre>INPUT bill                      // 500
+INPUT friends                   // 3
+SET share TO bill DIV friends   // 166
+SET left TO bill MOD friends    // 2
+PRINT share, left</pre>
+<p>Check: 166 * 3 + 2 = 500. This assumes friends is more than zero, since dividing by zero is an error. Chapter 3 will show how to test for that.</p>
+
+<h2>Chapter summary</h2>
+<p>The basic types are integer, float, string and boolean. Typed input usually needs conversion. Arithmetic gives numbers, while comparisons and logic give TRUE or FALSE. Brackets control the order.</p>
+
+<h2>Exercises</h2>
+<details><summary>1. What is "4" + "5"?</summary><p>"45", because strings are joined.</p></details>
+<details><summary>2. Find 23 DIV 5 and 23 MOD 5.</summary><p>4 and 3.</p></details>
+<details><summary>3. Work out 10 - 2 * 3 + 1.</summary><p>5.</p></details>
+<details><summary>4. Write a condition that is true when n is even and positive.</summary><pre>n MOD 2 = 0 AND n > 0</pre></details>
+<details><summary>5. Is NOT (7 &lt; 3) true?</summary><p>Yes. 7 &lt; 3 is FALSE, and NOT reverses it.</p></details>
+</main></body></html>

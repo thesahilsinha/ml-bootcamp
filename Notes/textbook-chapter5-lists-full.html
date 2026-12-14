@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 5: Lists</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Chapter 5: Lists</h1>
+<p>By the end you should be able to create a list, read and change its items, loop over it, search it and total it.</p>
+<h2>5.1 Why lists?</h2>
+<p>A class has forty students. With only single variables you would need mark1, mark2 and so on up to mark40, and adding them would take one enormous line. If a new student joined, you would have to edit the program.</p>
+<p>A <strong>list</strong> is one variable that holds many values in a fixed order. Picture a row of numbered lockers under one name. Each stored value is an <strong>element</strong>.</p>
+<h2>5.2 Creating a list and using an index</h2>
+<pre>SET days TO ["Mon", "Tue", "Wed"]
+SET scores TO []          // an empty list</pre>
+<p>An element’s position number is its <strong>index</strong>. We count from 0, as Python does. Some textbooks count from 1, so check yours.</p>
+<pre>index    0      1      2
+value  "Mon"  "Tue"  "Wed"
+
+PRINT days[0]       // Mon
+PRINT days[2]       // Wed</pre>
+<p>With 3 elements, the last index is 2. Asking for days[3] is an <strong>out of range</strong> error, one of the most common beginner mistakes.</p>
+<h2>5.3 Changing a list</h2>
+<pre>SET nums TO [4, 8, 15]
+SET nums[1] TO 9         // [4, 9, 15]
+APPEND 16 TO nums        // [4, 9, 15, 16]
+REMOVE 4 FROM nums       // [9, 15, 16]
+PRINT LENGTH(nums)       // 3</pre>
+<p>After a removal, the later elements shift left, so their indexes change. In Python these are <code>append</code>, <code>remove</code> and <code>len</code>.</p>
+<h2>5.4 Visiting every element</h2>
+<p>Going through a list one element at a time is called <strong>traversal</strong>.</p>
+<pre>FOR EACH n IN nums
+    PRINT n
+ENDFOR</pre>
+<p>If you also need positions, loop over indexes. Notice the last one is the length minus 1.</p>
+<pre>FOR i FROM 0 TO LENGTH(nums) - 1
+    PRINT i, nums[i]
+ENDFOR</pre>
+<h2>5.5 Totals and the largest value</h2>
+<pre>SET total TO 0
+SET best TO nums[0]
+FOR EACH n IN nums
+    SET total TO total + n
+    IF n > best THEN
+        SET best TO n
+    ENDIF
+ENDFOR
+
+n     total   best
+9     9       9
+15    24      15
+16    40      16</pre>
+<p>We start best with a real element. Starting at 0 would give a wrong answer for a list of negative numbers. These steps need at least one element.</p>
+<h2>5.6 Searching</h2>
+<p>A <strong>linear search</strong> checks each element in turn.</p>
+<pre>SET target TO 15
+SET position TO -1
+FOR i FROM 0 TO LENGTH(nums) - 1
+    IF nums[i] = target THEN
+        SET position TO i
+    ENDIF
+ENDFOR
+PRINT position           // 1</pre>
+<p>Here -1 means “not found”, because it is never a position our loop produces. If the target appears twice, this keeps the last one.</p>
+<h2>Summary</h2>
+<p>A list holds ordered values. Indexes start at 0 here. Loops handle any length.</p>
+<h2>Exercises</h2>
+<details><summary>1. In [7, 2, 9], what is at index 1?</summary><p>2.</p></details>
+<details><summary>2. Count the marks of 35 or more.</summary><pre>SET c TO 0
+FOR EACH m IN marks
+    IF m >= 35 THEN
+        SET c TO c + 1
+    ENDIF
+ENDFOR
+PRINT c</pre></details>
+</main></body></html>

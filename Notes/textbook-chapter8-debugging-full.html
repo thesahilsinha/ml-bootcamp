@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 8: Debugging</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Chapter 8: Debugging</h1>
+<p>A <strong>bug</strong> is a fault in a program. <strong>Debugging</strong> is finding and fixing it. Everyone does it, so an error is information, not failure.</p>
+<h2>8.1 Three kinds of error</h2>
+<p>A <strong>syntax error</strong> breaks the grammar of the language, and the program does not start.</p>
+<pre>print("Hello"          # missing )</pre>
+<p>A <strong>runtime error</strong> happens while running and stops the program.</p>
+<pre>print(10 / 0)          # ZeroDivisionError</pre>
+<p>A <strong>logic error</strong> gives a wrong result with no message.</p>
+<pre>average = a + b / 2    # needs (a + b) / 2</pre>
+<h2>8.2 Reading a Python error</h2>
+<p>Read the last line first, because it names the error. Then look at the line number above it. <strong>NameError</strong> usually means a misspelt or unset name. <strong>TypeError</strong> often means mixed types, such as text plus a number. <strong>IndexError</strong> means a list position that does not exist.</p>
+<h2>8.3 A method</h2>
+<p>Reproduce the problem, decide what should happen, find where reality differs, form one guess, change one thing and test again. Printing values along the way shows what the program really holds.</p>
+<h2>8.4 Worked example</h2>
+<pre>SET count TO 0
+FOR i FROM 1 TO 5
+    SET count TO 0          // bug
+    SET count TO count + 1
+ENDFOR
+PRINT count                 // 1, expected 5</pre>
+<p>Tracing shows count returning to 0 on every pass. Move the reset out of the loop, leaving only the one at the top.</p>
+<h2>8.5 Testing</h2>
+<p>Try an ordinary value, a boundary value and an awkward one such as zero, a negative number or an empty list. Retest old cases after each fix.</p>
+<h2>Exercises</h2>
+<details><summary>1. A program runs but says 2 + 2 is 22. What kind of error?</summary><p>Logic error: the values were treated as text.</p></details>
+<details><summary>2. A list has 3 items and you ask for index 3. What happens in Python?</summary><p>IndexError.</p></details>
+</main></body></html>

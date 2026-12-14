@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 3: Decisions</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main>
+<h1>Chapter 3: Decisions</h1>
+<p>So far every line of our programs has run, one after another. This chapter teaches a program to choose.</p>
+
+<h2>3.1 Conditions</h2>
+<p>You decide things all day: if it is raining, take an umbrella. The part after “if” is a <strong>condition</strong>, something that is either true or false. In a program a condition is a boolean expression, like those in Chapter 2: <code>age &gt;= 18</code> or <code>password = "open"</code>.</p>
+
+<h2>3.2 The IF statement</h2>
+<pre>INPUT temperature
+IF temperature > 35 THEN
+    PRINT "Drink water"
+ENDIF
+PRINT "Have a good day"</pre>
+<p>If the temperature is 40, both messages appear. If it is 20, only the second does. The indented line belongs to the IF, and ENDIF shows where the choice finishes. Python has no ENDIF and uses indentation alone, so spacing matters there.</p>
+
+<h2>3.3 IF and ELSE</h2>
+<p>Often you want one thing when the condition is true and another when it is false.</p>
+<pre>IF number MOD 2 = 0 THEN
+    PRINT "Even"
+ELSE
+    PRINT "Odd"
+ENDIF</pre>
+<p>Exactly one branch runs, never both and never neither. ELSE has no condition of its own, because it means “in every other case”.</p>
+
+<h2>3.4 Several choices: ELSE IF</h2>
+<pre>IF marks >= 75 THEN
+    PRINT "Distinction"
+ELSE IF marks >= 60 THEN
+    PRINT "First class"
+ELSE IF marks >= 35 THEN
+    PRINT "Pass"
+ELSE
+    PRINT "Fail"
+ENDIF</pre>
+<p>The computer checks from the top and stops at the first true condition. For 68: is it at least 75? No. At least 60? Yes, so it prints First class and skips the rest. That is why the second branch need not say “and below 75”.</p>
+<p>Order matters. If <code>marks &gt;= 35</code> came first, a student with 90 would only see Pass. In Python, ELSE IF is written <code>elif</code>.</p>
+
+<h2>3.5 Separate IFs are different</h2>
+<pre>IF marks >= 35 THEN
+    PRINT "Pass"
+ENDIF
+IF marks >= 75 THEN
+    PRINT "Distinction"
+ENDIF</pre>
+<p>These are two independent questions, so a score of 80 prints both. Use a chain when only one answer should win, and separate IFs when several may apply.</p>
+
+<h2>3.6 Nested decisions</h2>
+<p>A decision inside another is <strong>nested</strong>. Use it when the second question matters only after the first.</p>
+<pre>IF has_ticket THEN
+    IF age >= 18 THEN
+        PRINT "Enter"
+    ELSE
+        PRINT "Too young"
+    ENDIF
+ELSE
+    PRINT "Buy a ticket"
+ENDIF</pre>
+<p>If each level adds only another requirement and you do not need different messages, AND is shorter: <code>IF has_ticket AND age &gt;= 18 THEN</code>.</p>
+
+<h2>3.7 Testing boundaries</h2>
+<p>Mistakes hide at the edges. For a pass mark of 35, test 34, 35 and 36. If you wrote &gt; where you meant &gt;=, the value 35 exposes it.</p>
+
+<h2>3.8 Worked example: safe division</h2>
+<p><strong>Problem:</strong> share a bill, but never divide by zero.</p>
+<pre>INPUT bill
+INPUT friends
+IF friends <= 0 THEN
+    PRINT "Enter at least 1 friend"
+ELSE
+    PRINT bill / friends
+ENDIF</pre>
+<p>Trace with 300 and 0: the condition is true, so the message appears and no division happens. With 300 and 3 it prints 100.</p>
+
+<h2>Chapter summary</h2>
+<p>IF runs a block when a condition is true. ELSE covers the rest. An ELSE IF chain picks the first true branch. Separate IFs are all checked. Test the boundary values.</p>
+
+<h2>Exercises</h2>
+<details><summary>1. In section 3.4, what prints for 60?</summary><p>First class.</p></details>
+<details><summary>2. Find the largest of a, b and c.</summary><pre>SET big TO a
+IF b > big THEN
+    SET big TO b
+ENDIF
+IF c > big THEN
+    SET big TO c
+ENDIF
+PRINT big</pre></details>
+<details><summary>3. A year divisible by 4 is a leap year, except centuries not divisible by 400. Write the condition.</summary><pre>year MOD 400 = 0 OR (year MOD 4 = 0 AND year MOD 100 != 0)</pre></details>
+</main></body></html>

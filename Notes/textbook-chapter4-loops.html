@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 4: Loops</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main>
+<h1>Chapter 4: Loops</h1>
+<p>By the end you should be able to choose the right loop, trace it line by line, count and total with it, and avoid the usual traps.</p>
+
+<h2>4.1 Why do we need loops?</h2>
+<p>Suppose a teacher wants “Well done” printed for each of five students. You could write the PRINT line five times. It works, but what about five hundred students? And if the message changes, you must edit every copy. Worse, you may not even know the number in advance.</p>
+<p>A <strong>loop</strong> lets you write the steps once and run them many times. The lines being repeated are the <strong>body</strong>. One run through the body is an <strong>iteration</strong>, or a pass. You already loop in daily life: stir the tea until the sugar dissolves; climb stairs until you reach your floor.</p>
+<p>Every loop answers three questions: where do we start, when do we stop, and what changes on each pass?</p>
+
+<h2>4.2 The FOR loop</h2>
+<p>Use it when the number of repeats is known before the loop begins.</p>
+<pre>FOR i FROM 1 TO 4
+    PRINT "Student", i
+ENDFOR
+PRINT "Finished"</pre>
+<p><code>i</code> is the <strong>counter</strong>. The loop gives it the value 1, runs the body, moves it to 2, runs the body again, and continues through 4. Only then does “Finished” appear, once, because it is outside the loop.</p>
+<p>The counter is an ordinary variable, so you can use it in calculations:</p>
+<pre>FOR i FROM 1 TO 5
+    PRINT 3, "x", i, "=", 3 * i
+ENDFOR</pre>
+<p>This prints the start of the three times table, from 3 to 15. In Python you write <code>for i in range(1, 6):</code>, because range stops one before the second number.</p>
+
+<h2>4.3 The WHILE loop</h2>
+<p>Sometimes you cannot know the count. How many guesses will a player need? A WHILE loop repeats as long as its condition is true.</p>
+<pre>SET guess TO 0
+WHILE guess != 7
+    INPUT guess
+ENDWHILE
+PRINT "Correct"</pre>
+<p>The condition is checked <strong>before</strong> each pass. We set guess to 0 first so that there is something to check. If the user types 3, then 9, then 7, the body runs three times.</p>
+<p>Because the check comes first, a WHILE loop may run zero times. If guess had started as 7, nothing would be asked.</p>
+
+<h2>4.4 REPEAT ... UNTIL</h2>
+<p>This loop checks <strong>after</strong> the body, so it always runs at least once. It stops when its condition becomes true, the opposite sense to WHILE.</p>
+<pre>REPEAT
+    INPUT age
+UNTIL age >= 0</pre>
+<p>It suits input checking: you must ask before you can judge the answer. Python has no such loop; a WHILE loop is used instead.</p>
+
+<h2>4.5 Tracing a loop</h2>
+<pre>SET total TO 0
+FOR i FROM 1 TO 4
+    SET total TO total + i
+ENDFOR
+PRINT total
+
+pass   i   total before   total after
+1      1   0              1
+2      2   1              3
+3      3   3              6
+4      4   6              10</pre>
+<p>Make this table whenever a loop confuses you. A variable like total, which gathers a result, is an <strong>accumulator</strong>. It must be set before the loop. Put <code>SET total TO 0</code> inside, and it is wiped on every pass.</p>
+
+<h2>4.6 Common patterns</h2>
+<p><strong>Counting</strong> how many items pass a test:</p>
+<pre>SET evens TO 0
+FOR i FROM 1 TO 10
+    IF i MOD 2 = 0 THEN
+        SET evens TO evens + 1
+    ENDIF
+ENDFOR
+PRINT evens            // 5</pre>
+<p><strong>Stopping on a signal.</strong> A <strong>sentinel</strong> is a special value meaning “no more data”.</p>
+<pre>SET sum TO 0
+SET count TO 0
+INPUT n
+WHILE n != -1
+    SET sum TO sum + n
+    SET count TO count + 1
+    INPUT n
+ENDWHILE
+IF count > 0 THEN
+    PRINT sum / count
+ELSE
+    PRINT "No numbers"
+ENDIF</pre>
+<p>For 10, 20, -1 it prints 15. The -1 is never added, and the IF prevents dividing by zero.</p>
+
+<h2>4.7 Nested loops</h2>
+<pre>FOR row FROM 1 TO 3
+    FOR col FROM 1 TO 2
+        PRINT row, col
+    ENDFOR
+ENDFOR</pre>
+<p>For each row, the inner loop runs completely: (1,1), (1,2), (2,1), (2,2), (3,1), (3,2). That is 3 × 2 = 6 passes.</p>
+
+<h2>4.8 Traps</h2>
+<p><strong>Infinite loop:</strong> the condition never becomes false, usually because nothing in the body changes it. <strong>Off-by-one:</strong> one pass too many or too few, often from mixing up &lt; and &lt;=. Test with a tiny case such as 0, 1 or 2 passes.</p>
+
+<h2>Chapter summary</h2>
+<p>FOR is for a known count. WHILE checks first and may never run. REPEAT checks last and runs at least once. Set counters and accumulators before the loop.</p>
+
+<h2>Exercises</h2>
+<details><summary>1. How many passes: FOR i FROM 3 TO 7?</summary><p>5 (3, 4, 5, 6, 7).</p></details>
+<details><summary>2. SET x TO 1; WHILE x &lt; 20: SET x TO x * 3. What is x at the end?</summary><p>27 (1, 3, 9, 27).</p></details>
+<details><summary>3. Add the odd numbers from 1 to 9.</summary><pre>SET s TO 0
+FOR i FROM 1 TO 9
+    IF i MOD 2 = 1 THEN
+        SET s TO s + i
+    ENDIF
+ENDFOR
+PRINT s      // 25</pre></details>
+</main></body></html>

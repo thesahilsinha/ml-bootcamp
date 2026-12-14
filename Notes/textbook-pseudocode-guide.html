@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Writing pseudocode: a complete guide</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Writing pseudocode: a complete guide</h1>
+<h2>What it is and why it helps</h2>
+<p>Pseudocode describes an algorithm in structured plain language. It separates two hard jobs: working out the logic, and obeying a programming language’s rules. Solve the first, and the second becomes mostly translation.</p>
+<h2>Conventions</h2>
+<p>No universal standard exists, so follow your course’s style if it has one. Ours is: one action per line, keywords in capitals, indented blocks, a closing word for each block and meaningful names.</p>
+<pre>START, END              limits
+INPUT, PRINT            data in and out
+SET x TO ...            store a value
+IF, ELSE, ENDIF         choose
+FOR, WHILE              repeat</pre>
+<h2>How detailed should a line be?</h2>
+<p>“Find the average” hides the work. “SET average TO total / count” shows it. A good test: could a classmate turn your line into code without asking a question?</p>
+<h2>A method in five steps</h2>
+<p>Take this problem: from five temperatures, report the highest.</p>
+<p><strong>1. Understand.</strong> Five numbers come in and one goes out.</p>
+<p><strong>2. Solve by hand.</strong> For 31, 35, 29, 38, 33 you keep the biggest seen so far: 31, 35, 35, 38, 38.</p>
+<p><strong>3. Outline.</strong> Read the first value, compare the other four, show the result.</p>
+<p><strong>4. Write.</strong></p>
+<pre>START
+    INPUT temp
+    SET highest TO temp
+    FOR i FROM 2 TO 5
+        INPUT temp
+        IF temp > highest THEN
+            SET highest TO temp
+        ENDIF
+    ENDFOR
+    PRINT highest
+END</pre>
+<p><strong>5. Trace and test.</strong> Run your sample and expect 38. Then try all negative values. Because highest starts with the first reading rather than 0, the answer is still right.</p>
+<h2>Refining step by step</h2>
+<p>For bigger tasks, start rough and expand each line. This is called <strong>stepwise refinement</strong>. “Make a bill” becomes “read items, total them, apply discount, show amount”, and then each of those becomes exact steps.</p>
+<h2>Common mistakes</h2>
+<p>Using a variable before giving it a value, forgetting to change a WHILE condition, leaving out ENDIF, writing language punctuation that distracts, and never testing with real numbers.</p>
+<h2>Practice</h2>
+<details><summary>Apply 10% off when a bill is above 1000.</summary><pre>INPUT bill
+IF bill > 1000 THEN
+    SET bill TO bill - bill * 10 / 100
+ENDIF
+PRINT bill</pre></details>
+<details><summary>Print the factorial of a whole number n (0 or more).</summary><pre>INPUT n
+SET result TO 1
+FOR i FROM 2 TO n
+    SET result TO result * i
+ENDFOR
+PRINT result      // for n = 0 or 1 the loop is skipped, giving 1</pre></details>
+</main></body></html>

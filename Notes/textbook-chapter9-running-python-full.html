@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 9: Files and running code</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Chapter 9: Files and running code</h1>
+<p>This last chapter takes you from pseudocode to a running Python program.</p>
+<h2>9.1 Files and folders</h2>
+<p>A <strong>file</strong> stores information and a <strong>folder</strong> groups files. Your program is <strong>source code</strong>: plain text in a file ending in <code>.py</code>. Make a folder called python-practice, so your work is easy to find. A word processor adds hidden formatting, so use a code editor.</p>
+<h2>9.2 Installing and running</h2>
+<p>Download Python from python.org. The <strong>interpreter</strong> is the program that runs your code. IDLE, a simple editor, comes with the usual Windows and macOS installers.</p>
+<p>In IDLE choose File, New File. Type your code, save it as hello.py and press F5. The window where you first arrived, showing <code>&gt;&gt;&gt;</code>, is the shell, which runs one line at a time and is handy for experiments.</p>
+<h2>9.3 From pseudocode to Python</h2>
+<pre>PRINT            print()
+INPUT            input()
+SET x TO 5       x = 5
+ELSE IF          elif
+MOD, DIV         %, //
+FOR i FROM 1 TO 5    for i in range(1, 6):</pre>
+<p>Blocks start after a colon and are indented, usually by four spaces. There is no ENDIF.</p>
+<h2>9.4 A complete program</h2>
+<pre>total = 0
+for i in range(1, 4):
+    mark = int(input("Mark: "))
+    total = total + mark
+average = total / 3
+if average >= 35:
+    print("Pass", average)
+else:
+    print("Fail", average)</pre>
+<p><code>input</code> gives text, so <code>int</code> converts it. It accepts whole numbers only. For 40, 50 and 60 the output is Pass 50.0.</p>
+<h2>Exercises</h2>
+<details><summary>1. Write Python to greet the user by name.</summary><pre>name = input("Name: ")
+print("Hello", name)</pre></details>
+<details><summary>2. Print 1 to 10.</summary><pre>for i in range(1, 11):
+    print(i)</pre></details>
+</main></body></html>

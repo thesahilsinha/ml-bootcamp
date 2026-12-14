@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 7: Problem solving and flowcharts</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Chapter 7: Problem solving and flowcharts</h1>
+<p>Beginners often know the statements yet freeze at a blank page. This chapter gives you a method.</p>
+<h2>7.1 Understand first</h2>
+<p>Read the problem twice and say it in your own words. Ask what goes in, what must come out, and what could go wrong. If you cannot answer, writing code will not help.</p>
+<h2>7.2 The five stages</h2>
+<p><strong>Understand, solve by hand, plan, write, test.</strong> Take this task: find how many days out of five were hotter than 30 degrees.</p>
+<p>Input is five temperatures and output is a count. By hand, for 28, 31, 35, 30, 33 you tick 31, 35 and 33, giving 3. Note that 30 is not hotter than 30. The plan is to start at zero, read each value and count those above 30.</p>
+<pre>SET hot TO 0
+FOR day FROM 1 TO 5
+    INPUT temp
+    IF temp > 30 THEN
+        SET hot TO hot + 1
+    ENDIF
+ENDFOR
+PRINT hot</pre>
+<p>Testing with your hand example must give 3.</p>
+<h2>7.3 Thinking tools</h2>
+<p><strong>Decomposition</strong> splits a big job into small ones: a library system becomes adding books, lending and returning. <strong>Pattern recognition</strong> spots familiar work, since counting hot days is like counting passes. <strong>Abstraction</strong> ignores details that do not affect the answer, such as the names of the days.</p>
+<h2>7.4 Flowcharts</h2>
+<p>A flowchart is a plan drawn as shapes. An <strong>oval</strong> starts or ends, a <strong>parallelogram</strong> takes input or shows output, a <strong>rectangle</strong> does an action, a <strong>diamond</strong> asks a yes-or-no question, and <strong>arrows</strong> give the order.</p>
+<pre>(Start)
+   |
+/Input n/
+   |
+<n >= 0?> --no--> /Show "Negative"/ --> (End)
+   | yes
+/Show "Not negative"/ --> (End)</pre>
+<p>Every diamond needs both exits labelled, and every path must reach an end. A loop appears as an arrow going back to an earlier diamond. Flowcharts are clear for small problems but grow messy for large ones, where pseudocode is easier.</p>
+<h2>Exercises</h2>
+<details><summary>1. Which shape holds “total = total + 1”?</summary><p>A rectangle.</p></details>
+<details><summary>2. List input and output for converting rupees to paise.</summary><p>Input: rupees. Output: rupees times 100.</p></details>
+</main></body></html>

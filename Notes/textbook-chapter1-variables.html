@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 1: Variables</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main>
+<h1>Chapter 1: Variables</h1>
+<p>By the end of this chapter you should be able to say what a variable is, give one a value, change it, follow those changes on paper and choose good names. You need no earlier knowledge.</p>
+
+<h2>1.1 Why do we need variables?</h2>
+<p>Imagine a friend asks you to add up the cost of your shopping while they read prices aloud. You cannot remember every price separately, so you keep one number in your head, the total so far. Each time you hear a price, you update that number. At the end, you say it.</p>
+<p>A program has the same need. It must remember things while it works: a name the user typed, the score in a game, the money in an account. A <strong>variable</strong> is how it remembers. It is a name attached to a stored value.</p>
+<p>A helpful picture is a box with a label. The label is the variable’s name. The thing inside is its value. Our simple box holds one value at a time, so when you put something new in, the old thing is gone. The picture is not perfect (some languages attach names to values differently), but it is a good place to start.</p>
+
+<h2>1.2 Creating a variable</h2>
+<p>Giving a variable a value is called <strong>assignment</strong>. In our pseudocode we write it like this:</p>
+<pre>SET apples TO 4</pre>
+<p>Read it aloud as “set apples to four”. After this line, there is a variable named <code>apples</code> and its value is 4. The first time a variable receives a value is often called <strong>initialisation</strong>.</p>
+<p>In Python the same idea is written <code>apples = 4</code>. The name always goes on the left and the value on the right. Writing <code>4 = apples</code> is an error, because 4 is not a name that can store anything.</p>
+
+<h2>1.3 Using a variable</h2>
+<p>Once stored, you use the value by writing the name. Compare these two lines carefully:</p>
+<pre>PRINT apples       // shows 4
+PRINT "apples"     // shows the word apples</pre>
+<p>Without quotes, the computer looks inside the box. With quotes, it treats the letters as ordinary text. Beginners mix these up very often, so pause on it.</p>
+<p>What if you print a variable that was never given a value? Most languages stop with an error, and some give a strange or empty value. Always set a variable before you read it.</p>
+
+<h2>1.4 Changing a value</h2>
+<pre>SET apples TO 4
+SET apples TO 9
+PRINT apples       // 9</pre>
+<p>The 4 has been replaced. Variables are called variables because their values can vary.</p>
+<p>Now look at the line that puzzles almost everyone:</p>
+<pre>SET apples TO apples + 1</pre>
+<p>In maths, a number can never equal itself plus one. But this is an instruction, not an equation. The computer does it in two steps. First, it works out the right side using the current value (9 + 1 = 10). Second, it stores the answer under the name on the left. The variable now holds 10.</p>
+<p>Adding to a variable like this is called <strong>incrementing</strong>. Subtracting is <strong>decrementing</strong>. You will use both constantly when counting.</p>
+
+<h2>1.5 Tracing: seeing inside the program</h2>
+<p><strong>Tracing</strong> means running the program by hand. Make a column for each variable and write down what it holds after every line. A dash means it does not exist yet.</p>
+<pre>1   SET a TO 5
+2   SET b TO a
+3   SET a TO 8
+4   SET b TO b + a
+
+line   a    b
+1      5    -
+2      5    5
+3      8    5
+4      8    13</pre>
+<p>Look at line 3. Changing <code>a</code> did not change <code>b</code>. On line 2, b received the value that a had at that moment. It did not form a permanent link. (With lists, some languages behave differently, which a later chapter would cover.)</p>
+
+<h2>1.6 Swapping two values</h2>
+<p>Suppose <code>x</code> is 1 and <code>y</code> is 2, and you want them exchanged. Your first idea may be:</p>
+<pre>SET x TO y     // x is 2, and the 1 is lost
+SET y TO x     // y is 2</pre>
+<p>Both end up as 2. Think of swapping the drinks in two glasses: you need a third glass.</p>
+<pre>SET temp TO x  // keep the 1 safe
+SET x TO y     // x is 2
+SET y TO temp  // y is 1</pre>
+
+<h2>1.7 Naming variables</h2>
+<p>The computer does not care whether a name is meaningful, but you will. Compare <code>SET x TO y * z</code> with <code>SET bill TO price * quantity</code>. The second explains itself.</p>
+<p>In most languages a name may contain letters, digits and underscores, cannot start with a digit and cannot contain spaces. So <code>mark1</code> and <code>total_marks</code> are fine, while <code>1mark</code> and <code>total marks</code> are not. Words the language already uses, such as <code>if</code> or <code>for</code>, are reserved.</p>
+
+<h2>1.8 Worked example: a shopping total</h2>
+<p><strong>Problem:</strong> read two prices and show the total.</p>
+<pre>SET total TO 0
+INPUT price
+SET total TO total + price
+INPUT price
+SET total TO total + price
+PRINT total</pre>
+<p>If the user types 30 and then 45, total goes from 0 to 30 to 75. The variable <code>price</code> is reused: its first value is no longer needed once it has been added. We start total at 0 because adding to nothing is not possible. Later, a loop will let you handle any number of prices without copying lines.</p>
+
+<h2>Chapter summary</h2>
+<p>A variable is a name for a stored value. Assignment works out the right side first, then stores it on the left. A new value replaces the old one. Copying a number does not link two variables. Tracing shows what each line does.</p>
+
+<h2>Exercises</h2>
+<details><summary>1. SET n TO 3, then SET n TO n * n. What is n?</summary><p>9.</p></details>
+<details><summary>2. Why is “2nd_price” a poor name?</summary><p>It starts with a digit, which most languages do not allow.</p></details>
+<details><summary>3. p is 10, q is 20. After SET p TO q and SET q TO 5, what are they?</summary><p>p is 20 and q is 5.</p></details>
+<details><summary>4. Write steps that read your age and show your age next year.</summary><pre>INPUT age
+SET next_age TO age + 1
+PRINT next_age</pre></details>
+</main></body></html>

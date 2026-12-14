@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 6: Functions</title><style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#142a3d;--accent:#0b6e75;--code:#e2f0ee;--line:#b8cfd6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172938;--ink:#e6f0f5;--accent:#62d0c8;--code:#10242f;--line:#2e4a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15}
+h2{margin-top:2.5rem;color:var(--accent)}
+pre{background:var(--code);border-left:4px solid var(--accent);padding:1rem;overflow-x:auto;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:bold}
+input,button{font:inherit;padding:.6rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--bg);cursor:pointer}
+</style></head><body><main><h1>Chapter 6: Functions</h1>
+<p>By the end you should be able to write a function, pass values to it, get a result back and explain what stays inside it.</p>
+<h2>6.1 Why functions?</h2>
+<p>Imagine your program calculates tax in six places. When the rate changes, you must find and fix all six. Miss one and the program is wrong. A <strong>function</strong> is a named block of steps written once and used wherever needed.</p>
+<p>It also lets you think in pieces. You can use a function by knowing what it does, without rereading how.</p>
+<h2>6.2 Defining and calling</h2>
+<pre>FUNCTION greet()
+    PRINT "Welcome"
+ENDFUNCTION
+
+greet()
+greet()</pre>
+<p>The first block is the <strong>definition</strong>. It only describes the steps, so nothing is printed yet. Each <code>greet()</code> is a <strong>call</strong>, which runs them. Welcome appears twice.</p>
+<h2>6.3 Parameters and arguments</h2>
+<pre>FUNCTION greet(name)
+    PRINT "Welcome", name
+ENDFUNCTION
+
+greet("Asha")
+greet("Ravi")</pre>
+<p><code>name</code> is a <strong>parameter</strong>, a placeholder in the definition. "Asha" is an <strong>argument</strong>, the actual value passed in. With several parameters, arguments are matched in order.</p>
+<h2>6.4 Returning a value</h2>
+<pre>FUNCTION area(length, width)
+    RETURN length * width
+ENDFUNCTION
+
+SET floor TO area(5, 4)
+PRINT floor * 2          // 40</pre>
+<p><strong>RETURN</strong> hands the result back to the caller and ends the function at once. PRINT merely shows something on screen. If area only printed 20, the program could not double it.</p>
+<h2>6.5 Tracing a call</h2>
+<pre>1  FUNCTION double(n)
+2      RETURN n * 2
+3  ENDFUNCTION
+4  SET a TO 6
+5  SET b TO double(a) + 1
+6  PRINT b               // 13</pre>
+<p>Execution reaches line 4, then line 5 pauses to call double. n receives 6, line 2 returns 12, and line 5 resumes, adding 1.</p>
+<h2>6.6 Local variables</h2>
+<pre>FUNCTION cube(x)
+    SET result TO x * x * x
+    RETURN result
+ENDFUNCTION</pre>
+<p><code>result</code> and <code>x</code> are <strong>local</strong>: they exist only during the call. Using result outside the function is an error. This stops separate parts of a program from disturbing each other.</p>
+<h2>6.7 Functions using functions</h2>
+<pre>FUNCTION square(n)
+    RETURN n * n
+ENDFUNCTION
+
+FUNCTION sum_of_squares(a, b)
+    RETURN square(a) + square(b)
+ENDFUNCTION
+
+PRINT sum_of_squares(3, 4)   // 25</pre>
+<p>Give each function one job and a name that says it, such as <code>is_even</code> or <code>total_price</code>. In Python, a definition starts with <code>def</code>.</p>
+<h2>Summary</h2>
+<p>Define once, call often. Parameters receive arguments. RETURN gives back a result, and local variables stay inside.</p>
+<h2>Exercises</h2>
+<details><summary>1. What does square(square(2)) give?</summary><p>16.</p></details>
+<details><summary>2. Write is_adult(age).</summary><pre>FUNCTION is_adult(age)
+    RETURN age >= 18
+ENDFUNCTION</pre></details>
+</main></body></html>
