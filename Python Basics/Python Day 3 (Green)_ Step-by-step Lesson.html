@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 3 Lesson: Comprehensions, Files, Errors, Modules</title>
+<meta name="claude:search" content="Step-by-step beginner-friendly Python lesson for day 3 covering list and dict comprehensions, lambda and sorted key, reading and writing files, CSV, try/except error handling, and modules, ending with a mini project that computes statistics from a CSV file. Each step shows code, exact output and a plain explanation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--ink:#1c2420;--mute:#59675f;--line:#d9ded8;--acc:#1f7a4d;--accbg:#e4f2ea;--code:#101a14;--codeink:#d9f2e2;--out:#1b2b22;--outink:#9fe3b8;--tip:#fff3d6;--tipink:#6b4a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--card:#17201a;--ink:#e6efe8;--mute:#9bb0a2;--line:#2b3a30;--acc:#5fd08f;--accbg:#183425;--code:#09100c;--codeink:#cdeedb;--out:#12241a;--outink:#8ee0ac;--tip:#3a2f0e;--tipink:#f3d48a}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:20px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.8em 0 .2em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.6em 0}
+.lead{color:var(--mute)}
+.pic{background:var(--accbg);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--tip);color:var(--tipink);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px 8px 0 0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+pre.o{background:var(--out);color:var(--outink);border-radius:0 0 8px 8px;margin:0 0 12px;border-top:1px dashed #3d5a4a}
+pre.solo{border-radius:8px;margin-bottom:12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+ol.how{font-size:.96rem;margin:4px 0 12px;padding-left:22px}
+ol.how li{margin:2px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details p,details pre{font-size:.95rem}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:.9rem;font-family:system-ui,sans-serif}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--accbg)}
+</style>
+</head>
+<body>
+<main>
+<h1>Day 3: Shorter code, files and survival skills</h1>
+<p class="lead">Today has four skills: writing loops in one line (comprehensions), using functions as values (lambda), reading and writing files, and handling errors without crashing. Then you combine them in a mini project. Type every green box and compare with the dark-green output.</p>
+
+<h2>1. Comprehensions: a loop in one line</h2>
+<div class="pic"><b>The idea:</b> you very often write "make an empty list, loop, append". A comprehension is just a compact way to say the same thing.</div>
+<h3>Step 1: the long way, then the short way</h3>
+<pre><code>squares = []
+for n in range(5):
+    squares.append(n * n)
+print(squares)
+
+squares2 = [n * n for n in range(5)]
+print(squares2)</code></pre>
+<pre class="o"><code>[0, 1, 4, 9, 16]
+[0, 1, 4, 9, 16]</code></pre>
+<ol class="how"><li>Both give the same list.</li><li>Read the short one as English: "give me <code>n * n</code> for each <code>n</code> in <code>range(5)</code>".</li><li>The thing you want in the new list goes first. The loop goes after it.</li></ol>
+<h3>Step 2: add a filter</h3>
+<pre><code>evens = [n for n in range(10) if n % 2 == 0]
+print(evens)</code></pre>
+<pre class="o"><code>[0, 2, 4, 6, 8]</code></pre>
+<p>The <code>if</code> at the end works as a gate. Only items that pass the test get through into the new list.</p>
+<h3>Step 3: change items depending on a condition</h3>
+<pre><code>labels = ["even" if n % 2 == 0 else "odd" for n in range(4)]
+print(labels)</code></pre>
+<pre class="o"><code>['even', 'odd', 'even', 'odd']</code></pre>
+<div class="tip"><b>Position matters:</b> an <code>if</code> at the <b>end</b> filters items out. An <code>if ... else</code> at the <b>front</b> chooses between two values for every item.</div>
+<h3>Step 4: dictionary and set versions</h3>
+<pre><code>words = ["apple", "fig", "banana"]
+lengths = {w: len(w) for w in words}
+print(lengths)
+print({len(w) for w in words})</code></pre>
+<pre class="o"><code>{'apple': 5, 'fig': 3, 'banana': 6}
+{3, 5, 6}</code></pre>
+<p>Curly brackets with <code>key: value</code> make a dictionary. Curly brackets with a single item make a set.</p>
+<div class="tip"><b>When not to use them:</b> if a comprehension needs two conditions plus nested loops and you cannot read it in one breath, use a normal loop. Clear beats clever.</div>
+
+<h2>2. Functions as values: lambda and sorted</h2>
+<div class="pic"><b>The idea:</b> in Python a function is a thing you can hand to another function, like handing someone a rule: "sort by this".</div>
+<h3>Step 1: sorting with a rule</h3>
+<pre><code>words = ["banana", "fig", "apple"]
+print(sorted(words))
+print(sorted(words, key=len))</code></pre>
+<pre class="o"><code>['apple', 'banana', 'fig']
+['fig', 'apple', 'banana']</code></pre>
+<p><code>key=len</code> tells <code>sorted</code>: "before comparing items, measure each one with <code>len</code> and sort by that measurement". We passed the function itself, with no brackets after <code>len</code>.</p>
+<h3>Step 2: lambda, a tiny throwaway function</h3>
+<pre><code>students = [("Asha", 80), ("Ravi", 92), ("Meena", 70)]
+best_first = sorted(students, key=lambda s: s[1], reverse=True)
+print(best_first)</code></pre>
+<pre class="o"><code>[('Ravi', 92), ('Asha', 80), ('Meena', 70)]</code></pre>
+<ol class="how"><li><code>lambda s: s[1]</code> means "a function that takes <code>s</code> and gives back <code>s[1]</code>", the mark.</li><li>sorted applies it to every student, then orders by those numbers.</li><li><code>reverse=True</code> flips to highest first.</li></ol>
+<h3>Step 3: map and filter</h3>
+<pre><code>nums = [1, 2, 3, 4]
+print(list(map(lambda x: x * 10, nums)))
+print(list(filter(lambda x: x > 2, nums)))</code></pre>
+<pre class="o"><code>[10, 20, 30, 40]
+[3, 4]</code></pre>
+<p><code>map</code> transforms every item. <code>filter</code> keeps items where the rule is true. Comprehensions do the same jobs and are usually easier to read, so use whichever you read faster.</p>
+
+<h2>3. Files</h2>
+<div class="pic"><b>The idea:</b> variables vanish when your program ends. Files are how data survives. The pattern is always: open, use, close. Python can close for you automatically with <code>with</code>.</div>
+<h3>Step 1: write a file</h3>
+<pre><code>with open("notes.txt", "w") as f:
+    f.write("line one\n")
+    f.write("line two\n")
+print("saved")</code></pre>
+<pre class="o"><code>saved</code></pre>
+<ol class="how"><li><code>"w"</code> means write. It creates the file, or erases it if it already exists.</li><li><code>as f</code> gives the open file the nickname <code>f</code>.</li><li><code>\n</code> is the newline character. Without it, everything lands on one line.</li><li>When the indented block ends, <code>with</code> closes the file for you. Always use <code>with</code>.</li></ol>
+<h3>Step 2: read it back</h3>
+<pre><code>with open("notes.txt", "r") as f:
+    text = f.read()
+print(text)
+
+with open("notes.txt") as f:
+    for line in f:
+        print(line.strip())</code></pre>
+<pre class="o"><code>line one
+line two
+
+line one
+line two</code></pre>
+<ol class="how"><li><code>read()</code> returns the whole file as one string.</li><li>Looping over <code>f</code> gives one line at a time. Best for big files.</li><li>Each line still ends with <code>\n</code>, so <code>.strip()</code> removes it. Otherwise you get blank gaps.</li></ol>
+<h3>Step 3: the modes</h3>
+<div class="tw"><table><tr><th>Mode</th><th>Meaning</th><th>If file exists</th></tr><tr><td><code>"r"</code></td><td>read (default)</td><td>reads it; error if missing</td></tr><tr><td><code>"w"</code></td><td>write</td><td>erases it first</td></tr><tr><td><code>"a"</code></td><td>append</td><td>adds to the end</td></tr></table></div>
+<h3>Step 4: CSV files</h3>
+<p>CSV means comma-separated values: one row per line, columns split by commas. It is the most common data format you will meet.</p>
+<pre><code>with open("marks.csv", "w") as f:
+    f.write("name,maths,science\n")
+    f.write("Asha,80,75\n")
+    f.write("Ravi,92,88\n")
+    f.write("Meena,70,\n")
+
+import csv
+with open("marks.csv") as f:
+    for row in csv.DictReader(f):
+        print(row)</code></pre>
+<pre class="o"><code>{'name': 'Asha', 'maths': '80', 'science': '75'}
+{'name': 'Ravi', 'maths': '92', 'science': '88'}
+{'name': 'Meena', 'maths': '70', 'science': ''}</code></pre>
+<ol class="how"><li><code>csv.DictReader</code> uses the first line as column names and turns each later line into a dictionary. You already know dictionaries.</li><li>Notice every value is a <b>string</b>, even the numbers. You must convert with <code>int()</code>.</li><li>Meena has an empty science mark. That will crash a conversion, which leads to the next topic.</li></ol>
+
+<h2>4. Errors and try/except</h2>
+<div class="pic"><b>The idea:</b> real data is messy. When Python hits a problem it raises an error and stops. <code>try/except</code> lets you say "attempt this, and if it fails, do that instead of crashing".</div>
+<h3>Step 1: see the crash first</h3>
+<pre><code>print(int("80"))
+print(int(""))</code></pre>
+<pre class="o"><code>80
+ValueError: invalid literal for int() with base 10: ''</code></pre>
+<h3>Step 2: catch it</h3>
+<pre><code>try:
+    mark = int("")
+except ValueError:
+    mark = 0
+print(mark)</code></pre>
+<pre class="o"><code>0</code></pre>
+<ol class="how"><li>Python tries the <code>try</code> block.</li><li>If a <code>ValueError</code> happens, it jumps to <code>except</code> and runs that.</li><li>If nothing goes wrong, <code>except</code> is skipped.</li></ol>
+<h3>Step 3: the full shape</h3>
+<pre><code>try:
+    n = int(input("Number: "))
+    print(10 / n)
+except ValueError:
+    print("That was not a number")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print("No problems")
+finally:
+    print("Always runs")</code></pre>
+<pre class="o"><code>(typing abc)   That was not a number / Always runs
+(typing 0)     Cannot divide by zero / Always runs
+(typing 5)     2.0 / No problems / Always runs</code></pre>
+<p><code>else</code> runs only when no error happened. <code>finally</code> runs always, which is handy for cleanup.</p>
+<div class="tip"><b>Catch specific errors.</b> A bare <code>except:</code> hides every mistake including your own typos, and makes bugs hard to find.</div>
+<h3>Step 4: handle missing files, and raise your own</h3>
+<pre><code>try:
+    open("nothing.txt")
+except FileNotFoundError:
+    print("file missing")
+
+def set_age(age):
+    if age &lt; 0:
+        raise ValueError("age cannot be negative")
+    return age</code></pre>
+<pre class="o"><code>file missing</code></pre>
+<p><code>raise</code> lets you throw an error yourself when your function is given something unacceptable.</p>
+
+<h2>5. Modules</h2>
+<div class="pic"><b>The idea:</b> other people already wrote useful code. A module is a file of ready-made tools. You bring it in with <code>import</code>.</div>
+<pre><code>import math
+print(math.sqrt(16), math.pi)
+
+from random import randint
+print(randint(1, 6))          # random: yours will differ
+
+from collections import Counter
+print(Counter("banana"))
+
+import math as m              # nickname
+print(m.floor(3.7))</code></pre>
+<pre class="o"><code>4.0 3.141592653589793
+4
+Counter({'a': 3, 'n': 2, 'b': 1})
+3</code></pre>
+<ol class="how"><li><code>import math</code> then use <code>math.name</code>.</li><li><code>from x import y</code> lets you use <code>y</code> directly.</li><li><code>Counter</code> is the counting pattern from Day 2, built in. Learn the pattern first, then use the shortcut.</li><li><code>import pandas as pd</code> uses the same idea. That is where you are heading.</li></ol>
+
+<h2>6. Mini project: stats from a CSV with plain Python</h2>
+<p>Goal: using <code>marks.csv</code> from section 3, compute each student&rsquo;s average and the class average for maths, treating blank marks safely.</p>
+<pre><code>import csv
+
+def to_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None          # blank or bad value
+
+students = []
+with open("marks.csv") as f:
+    for row in csv.DictReader(f):
+        marks = [to_int(row["maths"]), to_int(row["science"])]
+        marks = [m for m in marks if m is not None]
+        avg = sum(marks) / len(marks)
+        students.append({"name": row["name"], "avg": avg})
+
+for s in sorted(students, key=lambda s: s["avg"], reverse=True):
+    print(s["name"], round(s["avg"], 1))
+
+class_avg = sum(s["avg"] for s in students) / len(students)
+print("Class average:", round(class_avg, 1))</code></pre>
+<pre class="o"><code>Ravi 90.0
+Asha 77.5
+Meena 70.0
+Class average: 79.2</code></pre>
+<ol class="how"><li><code>to_int</code> wraps the risky conversion in try/except, so a blank gives <code>None</code> instead of a crash.</li><li>The comprehension keeps only real marks (<code>is not None</code>), so Meena averages just her one mark.</li><li>sorted with a lambda ranks students. This single block used every skill from today.</li></ol>
+
+<h2>Practice ladder</h2>
+<p class="lead">Ten minutes each before opening the answer.</p>
+<details><summary>1. Using a comprehension, make the list of cubes of 1 to 6.</summary><pre class="solo"><code>[n**3 for n in range(1, 7)]</code></pre></details>
+<details><summary>2. From ["a", "bb", "ccc", "dd"], build a list of only the words longer than 1 character, in uppercase.</summary><pre class="solo"><code>[w.upper() for w in ["a","bb","ccc","dd"] if len(w) &gt; 1]</code></pre></details>
+<details><summary>3. Sort ["pear", "fig", "banana", "kiwi"] by length, longest first.</summary><pre class="solo"><code>sorted(["pear","fig","banana","kiwi"], key=len, reverse=True)</code></pre></details>
+<details><summary>4. Write the numbers 1 to 5, one per line, to a file and read them back, printing their sum.</summary><pre class="solo"><code>with open("n.txt", "w") as f:
+    for i in range(1, 6):
+        f.write(str(i) + "\n")
+with open("n.txt") as f:
+    print(sum(int(line) for line in f))</code></pre></details>
+<details><summary>5. Ask for a number repeatedly until the user enters a valid integer.</summary><pre class="solo"><code>while True:
+    try:
+        n = int(input("Number: "))
+        break
+    except ValueError:
+        print("Try again")</code></pre></details>
+<details><summary>6. Read marks.csv and print the name of the student with the highest maths mark.</summary><pre class="solo"><code>import csv
+with open("marks.csv") as f:
+    rows = list(csv.DictReader(f))
+print(max(rows, key=lambda r: int(r["maths"]))["name"])</code></pre></details>
+<p class="lead">Done? Open the blue Day 3 notes page for strict notes, challenge problems and revision.</p>
+</main>
+</body>
+</html>

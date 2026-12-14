@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Day 3: Strict Notes, Challenges and Revision</title>
+<meta name="claude:search" content="Dense textbook-style Python notes for day 3: comprehensions, lambda, map, filter, sorted key, file I/O modes, csv module, exception handling hierarchy, modules and imports, followed by 10 challenge problems with answers and a revision section with rapid-fire questions. Resembles university lecture notes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1a1f1c;--mute:#596259;--line:#d8dcd6;--acc:#1b5e8a;--accbg:#e6f0f7;--code:#12181d;--codeink:#dbe7ef;--note:#fdf3dc;--noteink:#5e4300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101315;--card:#171b1e;--ink:#e5eaec;--mute:#9aa7ad;--line:#2b3338;--acc:#6bb6e8;--accbg:#172733;--code:#0a0d0f;--codeink:#cfe0ea;--note:#352b10;--noteink:#f1d48f}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:18px 18px 70px}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .2em}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.5em;border-top:2px solid var(--acc)}
+h3{font-size:1.05rem;margin:1.6em 0 .3em;font-family:system-ui,sans-serif;color:var(--acc)}
+p{margin:.55em 0}
+.lead{color:var(--mute)}
+.def{border-left:4px solid var(--acc);background:var(--accbg);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.note{background:var(--note);color:var(--noteink);padding:9px 14px;margin:12px 0;border-radius:6px;font-size:.95rem}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.9rem;font-family:system-ui,sans-serif}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{fill:var(--ink);font-family:system-ui,sans-serif;font-size:12.5px}
+.sh{fill:var(--accbg);stroke:var(--acc);stroke-width:1.5}
+.ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details pre{margin:8px 0 2px}
+ul{padding-left:22px}li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Python Day 3: Strict Notes, Challenges and Revision</h1>
+<p class="lead">Part A is the reference notes. Part B is the challenge set. Part C is rapid revision. Use the green lesson first if any topic here feels new.</p>
+
+<h2>Part A. Notes</h2>
+<h3>A1. Comprehensions</h3>
+<div class="def"><b>Definition:</b> a comprehension is an expression that builds a list, dict or set from an iterable, optionally filtering, in a single readable clause. It is equivalent to a loop that appends, but evaluated in its own scope (the loop variable does not leak).</div>
+<div class="tw"><table><tr><th>Kind</th><th>Syntax</th><th>Example</th></tr>
+<tr><td>list</td><td><code>[expr for x in it if cond]</code></td><td><code>[x*x for x in range(4)]</code> gives <code>[0,1,4,9]</code></td></tr>
+<tr><td>dict</td><td><code>{k: v for x in it}</code></td><td><code>{w: len(w) for w in ws}</code></td></tr>
+<tr><td>set</td><td><code>{expr for x in it}</code></td><td><code>{x % 3 for x in range(9)}</code> gives <code>{0,1,2}</code></td></tr>
+<tr><td>generator</td><td><code>(expr for x in it)</code></td><td><code>sum(x*x for x in range(10))</code> (lazy, no list built)</td></tr></table></div>
+<pre><code>[x for x in a if x &gt; 0]                    # trailing if = FILTER
+[x if x &gt; 0 else 0 for x in a]             # leading if/else = TRANSFORM
+[(i, j) for i in range(2) for j in range(2)] # nested: outer loop first
+[x for row in grid for x in row]            # flatten
+{k: v for k, v in d.items() if v &gt; 1}       # filter a dict</code></pre>
+<p><b>Execution order:</b> loops left to right, then the condition, then the expression. <b>Complexity:</b> O(n) for one loop; nested loops multiply. A comprehension is typically faster than append in a loop but not asymptotically different. Use a generator expression when you only need to iterate once (memory O(1)).</p>
+
+<h3>A2. Functional tools and key functions</h3>
+<div class="def"><b>Definition:</b> a lambda is an anonymous function restricted to one expression: <code>lambda args: expr</code>. Functions are first-class objects, so they can be passed, returned and stored.</div>
+<pre><code>sorted(it, key=f, reverse=False)   # new list, stable sort by f(item)
+it.sort(key=f)                     # in place (lists only)
+max(it, key=f); min(it, key=f)     # extreme by f(item)
+map(f, it)                         # lazy: f(x) for each x
+filter(f, it)                      # lazy: x where f(x) is truthy
+list(map(str, [1,2]))              # ['1','2']  (map returns an iterator)
+sorted(rows, key=lambda r: (r["dept"], -r["pay"]))  # multi-key sort</code></pre>
+<p>Sorting is <b>stable</b>: items with equal keys keep their original order, which is why multi-pass sorting works. Tuple keys sort by first element, then second. Negating a number reverses its direction inside a tuple key.</p>
+
+<h3>A3. File I/O</h3>
+<div class="def"><b>Definition:</b> a file object is a handle to an OS-level stream. The context manager <code>with open(...) as f:</code> guarantees the file is closed when the block exits, even if an error occurs.</div>
+<div class="tw"><table><tr><th>Mode</th><th>Behaviour</th><th>Missing file</th><th>Existing file</th></tr>
+<tr><td><code>r</code></td><td>read text (default)</td><td>FileNotFoundError</td><td>reads</td></tr>
+<tr><td><code>w</code></td><td>write</td><td>creates</td><td>truncates (erases)</td></tr>
+<tr><td><code>a</code></td><td>append</td><td>creates</td><td>writes at end</td></tr>
+<tr><td><code>x</code></td><td>exclusive create</td><td>creates</td><td>FileExistsError</td></tr>
+<tr><td><code>r+</code></td><td>read and write</td><td>error</td><td>no truncation</td></tr>
+<tr><td>add <code>b</code></td><td>binary mode (<code>rb</code>, <code>wb</code>)</td><td></td><td></td></tr></table></div>
+<pre><code>with open("f.txt", "w", encoding="utf-8") as f:
+    f.write("a\n"); f.writelines(["b\n", "c\n"])
+with open("f.txt", encoding="utf-8") as f:
+    f.read()          # entire content: str
+    f.readline()      # next line
+    f.readlines()     # list of all lines (with \n)
+for line in f: ...    # lazy, memory-efficient, preferred for large files
+line.rstrip("\n")     # strip newline; .strip() also removes spaces</code></pre>
+<p><b>Always specify <code>encoding="utf-8"</code></b> for portability. <code>write()</code> accepts only strings (convert with <code>str()</code> or f-strings). The file position pointer moves as you read; <code>f.seek(0)</code> rewinds.</p>
+<p><b>csv module:</b> handles quoting and commas inside fields, which <code>line.split(",")</code> does not.</p>
+<pre><code>import csv
+with open("d.csv", newline="", encoding="utf-8") as f:
+    for row in csv.reader(f): ...        # row = list of str
+    # or csv.DictReader(f): row = dict keyed by header
+with open("o.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["a", "b"])
+    # or csv.DictWriter(f, fieldnames=[...]) .writeheader() .writerow(d)
+import json
+json.dump(obj, f); obj = json.load(f)    # dict/list &lt;-&gt; JSON text</code></pre>
+<p>All CSV values arrive as <b>strings</b>; convert explicitly and expect blanks.</p>
+
+<h3>A4. Exceptions</h3>
+<div class="def"><b>Definition:</b> an exception is an object signalling that an operation failed. Raising one unwinds the call stack until a matching <code>except</code> handles it; if none does, the program terminates with a traceback.</div>
+<svg viewBox="0 0 440 150" role="img" aria-label="Exception hierarchy"><rect class="sh" x="150" y="6" width="140" height="26" rx="4"/><text x="170" y="24">BaseException</text><rect class="sh" x="150" y="52" width="140" height="26" rx="4"/><text x="186" y="70">Exception</text><path class="ln" d="M220 32v20M220 78v18M60 96h330M60 96v14M160 96v14M260 96v14M360 96v14"/><rect class="sh" x="10" y="110" width="100" height="30" rx="4"/><text x="22" y="129">ValueError</text><rect class="sh" x="115" y="110" width="90" height="30" rx="4"/><text x="124" y="129">TypeError</text><rect class="sh" x="210" y="110" width="100" height="30" rx="4"/><text x="218" y="129">LookupError</text><rect class="sh" x="315" y="110" width="115" height="30" rx="4"/><text x="322" y="129">OSError</text></svg>
+<p style="font-size:.9rem">LookupError parents <code>KeyError</code> and <code>IndexError</code>. OSError parents <code>FileNotFoundError</code>. <code>ZeroDivisionError</code> and <code>ArithmeticError</code> sit under Exception too. Catching a parent catches all its children.</p>
+<pre><code>try:
+    risky()
+except (ValueError, TypeError) as e:   # several types; e holds the object
+    print("bad input:", e)
+except KeyError:
+    ...
+except Exception as e:                 # broad fallback, last
+    log(e); raise                      # re-raise unchanged
+else:
+    ...                                # runs only if NO exception
+finally:
+    ...                                # ALWAYS runs (cleanup)
+
+raise ValueError("age must be &gt;= 0")   # raise your own
+class DataError(Exception): pass         # custom exception
+assert x &gt; 0, "x must be positive"       # debugging check, not validation</code></pre>
+<div class="tw"><table><tr><th>Exception</th><th>Typical trigger</th></tr><tr><td>ValueError</td><td>right type, bad value: <code>int("x")</code></td></tr><tr><td>TypeError</td><td>wrong type: <code>"a" + 1</code></td></tr><tr><td>KeyError / IndexError</td><td>missing key / out-of-range index</td></tr><tr><td>ZeroDivisionError</td><td><code>1/0</code>, <code>5 % 0</code></td></tr><tr><td>FileNotFoundError</td><td>open missing path</td></tr><tr><td>AttributeError</td><td>object lacks the attribute or method</td></tr><tr><td>NameError</td><td>undefined variable</td></tr></table></div>
+<div class="note"><b>Style rules:</b> catch the narrowest exception you can handle; keep the <code>try</code> block small; never use bare <code>except:</code> or <code>except: pass</code>. Python style prefers EAFP (try it, handle failure) over LBYL (check first), though a simple <code>if</code> is fine when clearer.</div>
+
+<h3>A5. Modules and imports</h3>
+<div class="def"><b>Definition:</b> a module is a <code>.py</code> file whose names can be imported. A package is a directory of modules. The standard library ships with Python; third-party packages are installed with <code>pip</code>.</div>
+<pre><code>import math                  # use math.sqrt(4)
+import math as m             # alias
+from math import sqrt, pi    # bring names in directly
+from math import *           # avoid: pollutes namespace
+import numpy as np           # convention (third party: pip install numpy)</code></pre>
+<p><b>Useful standard modules:</b> <code>math</code> (sqrt, floor, ceil, log, pi), <code>random</code> (random, randint, choice, shuffle, sample, seed), <code>statistics</code> (mean, median, mode, stdev), <code>collections</code> (Counter, defaultdict, deque), <code>datetime</code> (date, datetime, timedelta), <code>os</code> and <code>pathlib</code> (paths), <code>csv</code>, <code>json</code>, <code>re</code> (regex), <code>itertools</code>.</p>
+<pre><code>from collections import Counter, defaultdict
+Counter("banana").most_common(2)     # [('a',3),('n',2)]
+dd = defaultdict(list); dd["k"].append(1)   # no KeyError, auto-creates
+import statistics as st; st.median([3,1,2])  # 2
+
+# your own module: save helpers.py, then  import helpers
+if __name__ == "__main__":           # runs only when file executed directly,
+    main()                           # not when imported</code></pre>
+<p><b>How import works:</b> Python checks the module cache, then searches <code>sys.path</code> (current directory, installed packages), executes the file once, and caches it. Naming your file <code>random.py</code> or <code>math.py</code> shadows the real module and breaks imports.</p>
+
+<h2>Part B. Challenge set</h2>
+<p class="lead">Harder than the lessons. Time-box 15 minutes each. These mirror real interview screens.</p>
+<details><summary>B1. Flatten a list of lists, keep only even numbers, squared, in one comprehension</summary><pre><code>nested = [[1,2,3],[4,5],[6]]
+[x*x for row in nested for x in row if x % 2 == 0]   # [4, 16, 36]</code></pre></details>
+<details><summary>B2. Sort employees by department ascending, then pay descending</summary><pre><code>emps = [("A","hr",50),("B","it",90),("C","hr",70),("D","it",60)]
+sorted(emps, key=lambda e: (e[1], -e[2]))
+# [('C','hr',70),('A','hr',50),('B','it',90),('D','it',60)]</code></pre></details>
+<details><summary>B3. Count word frequency from a text file and write the top 5 to a new file</summary><pre><code>from collections import Counter
+with open("in.txt", encoding="utf-8") as f:
+    words = f.read().lower().split()
+top = Counter(words).most_common(5)
+with open("top5.txt", "w", encoding="utf-8") as f:
+    for w, c in top:
+        f.write(f"{w},{c}\n")</code></pre></details>
+<details><summary>B4. Safe converter: parse a list of strings to ints, skip bad ones, report how many failed</summary><pre><code>def parse_all(items):
+    good, bad = [], 0
+    for s in items:
+        try: good.append(int(s))
+        except ValueError: bad += 1
+    return good, bad
+parse_all(["1","x","3",""])   # ([1,3], 2)</code></pre></details>
+<details><summary>B5. Read a CSV; return the average of a numeric column, ignoring blanks and non-numbers</summary><pre><code>import csv
+def col_mean(path, col):
+    vals = []
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            try: vals.append(float(row[col]))
+            except (ValueError, KeyError): pass
+    return sum(vals) / len(vals) if vals else None</code></pre></details>
+<details><summary>B6. Group rows of a CSV by a column and compute the sum per group, using defaultdict</summary><pre><code>from collections import defaultdict
+import csv
+tot = defaultdict(float)
+with open("sales.csv", newline="") as f:
+    for r in csv.DictReader(f):
+        tot[r["region"]] += float(r["amount"])
+dict(tot)</code></pre></details>
+<details><summary>B7. Predict the output</summary><pre><code>def f():
+    try: return "try"
+    finally: print("cleanup")
+print(f())</code></pre><p>Prints <code>cleanup</code> then <code>try</code>. <code>finally</code> runs before the function actually returns.</p></details>
+<details><summary>B8. Predict: why does this list comprehension use less memory as a generator?</summary><pre><code>sum([x*x for x in range(10**7)])   # builds 10 million items first
+sum(x*x for x in range(10**7))     # one item at a time</code></pre><p>The list form stores every element before summing (O(n) memory). The generator yields one value at a time (O(1) memory). Same result.</p></details>
+<details><summary>B9. Write a retry helper: call a function up to 3 times, re-raising the last error</summary><pre><code>def retry(fn, tries=3):
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception:
+            if i == tries - 1:
+                raise</code></pre></details>
+<details><summary>B10. Merge two dicts, summing values for shared keys, using a comprehension</summary><pre><code>a, b = {"x":1,"y":2}, {"y":3,"z":4}
+{k: a.get(k, 0) + b.get(k, 0) for k in a.keys() | b.keys()}
+# {'x':1,'y':5,'z':4}</code></pre></details>
+
+<h2>Part C. Revision</h2>
+<h3>C1. One-page summary</h3>
+<div class="tw"><table><tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Comprehension</td><td>trailing <code>if</code> filters; leading <code>if/else</code> transforms; loops read left to right</td></tr>
+<tr><td>key=</td><td>pass a function (no brackets); sort is stable; tuple keys for multi-level sort</td></tr>
+<tr><td>map / filter</td><td>lazy iterators, wrap in <code>list()</code></td></tr>
+<tr><td>Files</td><td>always <code>with</code>; <code>w</code> erases, <code>a</code> appends; lines end in <code>\n</code>; csv values are strings</td></tr>
+<tr><td>Exceptions</td><td>try, except (specific), else (no error), finally (always); raise your own</td></tr>
+<tr><td>Modules</td><td><code>import x</code>, <code>from x import y</code>, <code>as</code>; do not name your file after a module</td></tr></table></div>
+<h3>C2. Rapid-fire questions (answer aloud, then reveal)</h3>
+<details><summary>What does [x for x in range(6) if x % 3 == 0] return?</summary><p><code>[0, 3]</code></p></details>
+<details><summary>Difference between sorted(a) and a.sort()?</summary><p>sorted returns a new list from any iterable; sort mutates the list in place and returns None.</p></details>
+<details><summary>What does open("f.txt", "w") do if f.txt already exists?</summary><p>Erases its contents immediately.</p></details>
+<details><summary>Why is "with" preferred over manual close()?</summary><p>It closes the file automatically, even if an exception occurs.</p></details>
+<details><summary>Why does csv give "80" and not 80?</summary><p>Files hold text. All fields are read as strings; you convert explicitly.</p></details>
+<details><summary>When does the else block of try run?</summary><p>Only if the try block raised no exception.</p></details>
+<details><summary>Why is bare "except:" bad?</summary><p>It catches everything, including KeyboardInterrupt and your own bugs, hiding real problems.</p></details>
+<details><summary>What is the output of list(map(len, ["a","bb"]))?</summary><p><code>[1, 2]</code></p></details>
+<details><summary>What does <code>if __name__ == "__main__":</code> do?</summary><p>Runs the block only when the file is executed directly, not when it is imported.</p></details>
+<details><summary>Which is lazy: [x for x in a] or (x for x in a)?</summary><p>The parenthesised generator expression.</p></details>
+<details><summary>What is the difference between ValueError and TypeError?</summary><p>TypeError: wrong type of object. ValueError: right type, unacceptable value.</p></details>
+<details><summary>How do you sort by pay descending using key?</summary><p><code>key=lambda e: -e["pay"]</code> or <code>sorted(..., reverse=True)</code>.</p></details>
+<h3>C3. Self-test before Day 4</h3>
+<ul><li>Write a CSV reader that computes a column mean while surviving blanks, without notes.</li><li>Rewrite any three loops from earlier days as comprehensions.</li><li>Explain try / except / else / finally in your own words.</li><li>List five standard modules and one function from each.</li></ul>
+<p class="lead">Complete all four and Day 3 is done. Day 4: classes and objects, then a small project.</p>
+</main>
+</body>
+</html>
